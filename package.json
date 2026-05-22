@@ -1,18 +1,11 @@
 {
-  "name": "findly",
+  "name": "findly-monorepo",
   "version": "1.0.0",
-  "main": "index.js",
-  "dependencies": {
-    "expo": "~56.0.3",
-    "expo-status-bar": "~56.0.4",
-    "react": "19.2.3",
-    "react-native": "0.85.3"
-  },
+  "description": "Findly — AI-Powered Lost & Found Network (Monorepo)",
+  "private": true,
   "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web"
-  },
-  "private": true
+    "frontend": "cd frontend && npx expo start",
+    "backend": "cd backend && npm run dev"
+  }
 }
+
