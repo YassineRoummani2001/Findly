@@ -12,9 +12,14 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, BorderRadius, Shadows } from '../../theme';
+import { useTheme } from '../../theme/ThemeContext';
+import { makeShadows } from '../../theme/colors';
 import { MOCK_MESSAGES } from '../../data/mockData';
 
 export default function MessagesScreen({ navigation }) {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   const [search, setSearch] = useState('');
 
   const filtered = MOCK_MESSAGES.filter(
@@ -26,29 +31,29 @@ export default function MessagesScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <LinearGradient colors={Colors.gradientBackground} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={colors.gradientBackground} style={StyleSheet.absoluteFill} />
 
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Messages</Text>
         <View style={styles.headerBadge}>
-          <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+          <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
           <Text style={styles.headerBadgeText}>
             {MOCK_MESSAGES.filter((m) => m.unread > 0).length}
           </Text>
         </View>
         <TouchableOpacity style={styles.composeBtn}>
-          <Ionicons name="create-outline" size={22} color={Colors.teal} />
+          <Ionicons name="create-outline" size={22} color={colors.teal} />
         </TouchableOpacity>
       </View>
 
       {/* Search */}
       <View style={styles.searchBar}>
-        <Ionicons name="search" size={18} color={Colors.textMuted} />
+        <Ionicons name="search" size={18} color={colors.textMuted} />
         <TextInput
           style={styles.searchInput}
           placeholder="Search conversations..."
-          placeholderTextColor={Colors.textPlaceholder}
+          placeholderTextColor={colors.textPlaceholder}
           value={search}
           onChangeText={setSearch}
         />
@@ -72,7 +77,7 @@ export default function MessagesScreen({ navigation }) {
 
             {/* Avatar */}
             <View style={styles.avatar}>
-              <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+              <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
               <Text style={styles.avatarText}>{item.user.initials}</Text>
               {item.unread > 0 && <View style={styles.onlineDot} />}
             </View>
@@ -92,7 +97,7 @@ export default function MessagesScreen({ navigation }) {
                 </Text>
                 {item.unread > 0 && (
                   <View style={styles.unreadBadge}>
-                    <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+                    <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
                     <Text style={styles.unreadCount}>{item.unread}</Text>
                   </View>
                 )}
@@ -101,10 +106,10 @@ export default function MessagesScreen({ navigation }) {
               {/* Item reference */}
               {item.item && (
                 <View style={styles.itemRef}>
-                  <Ionicons name="cube-outline" size={11} color={Colors.teal} />
+                  <Ionicons name="cube-outline" size={11} color={colors.teal} />
                   <Text style={styles.itemRefText}>{item.item.title}</Text>
                   <View style={[styles.itemRefBadge, item.item.type === 'lost' ? styles.lostBadge : styles.foundBadge]}>
-                    <Text style={[styles.itemRefBadgeText, { color: item.item.type === 'lost' ? '#FF6B6B' : Colors.teal }]}>
+                    <Text style={[styles.itemRefBadgeText, { color: item.item.type === 'lost' ? '#FF6B6B' : colors.teal }]}>
                       {item.item.type.toUpperCase()}
                     </Text>
                   </View>
@@ -112,7 +117,7 @@ export default function MessagesScreen({ navigation }) {
               )}
             </View>
 
-            <Ionicons name="chevron-forward" size={16} color={Colors.textMuted} style={{ marginLeft: 4 }} />
+            <Ionicons name="chevron-forward" size={16} color={colors.textMuted} style={{ marginLeft: 4 }} />
           </TouchableOpacity>
         )}
         ItemSeparatorComponent={() => <View style={styles.separator} />}
@@ -128,8 +133,8 @@ export default function MessagesScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+const makeStyles = (colors, shadows) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -138,7 +143,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.xl,
     gap: 8,
   },
-  headerTitle: { flex: 1, fontSize: 26, fontWeight: '800', color: Colors.textPrimary, letterSpacing: -0.5 },
+  headerTitle: { flex: 1, fontSize: 26, fontWeight: '800', color: colors.textPrimary, letterSpacing: -0.5 },
   headerBadge: {
     width: 26,
     height: 26,
@@ -152,9 +157,9 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -167,12 +172,12 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
     paddingHorizontal: Spacing.base,
     paddingVertical: 12,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
   },
-  searchInput: { flex: 1, fontSize: 14, color: Colors.textPrimary },
+  searchInput: { flex: 1, fontSize: 14, color: colors.textPrimary },
 
   messageItem: {
     flexDirection: 'row',
@@ -190,7 +195,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    ...Shadows.teal,
+    ...shadows.teal,
     position: 'relative',
   },
   avatarText: { fontSize: 20, fontWeight: '700', color: '#040810' },
@@ -201,18 +206,18 @@ const styles = StyleSheet.create({
     width: 13,
     height: 13,
     borderRadius: 6.5,
-    backgroundColor: Colors.success,
+    backgroundColor: colors.success,
     borderWidth: 2,
-    borderColor: Colors.background,
+    borderColor: colors.background,
   },
 
   messageContent: { flex: 1 },
   messageTopRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 },
-  userName: { fontSize: 15, fontWeight: '700', color: Colors.textPrimary },
-  messageTime: { fontSize: 12, color: Colors.textMuted },
+  userName: { fontSize: 15, fontWeight: '700', color: colors.textPrimary },
+  messageTime: { fontSize: 12, color: colors.textMuted },
   messageBottomRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 5 },
-  messagePreview: { flex: 1, fontSize: 13, color: Colors.textMuted },
-  messagePreviewUnread: { color: Colors.textSecondary, fontWeight: '600' },
+  messagePreview: { flex: 1, fontSize: 13, color: colors.textMuted },
+  messagePreviewUnread: { color: colors.textSecondary, fontWeight: '600' },
   unreadBadge: {
     width: 22,
     height: 22,
@@ -229,7 +234,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 5,
   },
-  itemRefText: { fontSize: 11, color: Colors.teal, flex: 1 },
+  itemRefText: { fontSize: 11, color: colors.teal, flex: 1 },
   itemRefBadge: {
     paddingHorizontal: 6,
     paddingVertical: 2,
@@ -237,13 +242,13 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   lostBadge: { backgroundColor: 'rgba(239,68,68,0.1)', borderColor: 'rgba(239,68,68,0.3)' },
-  foundBadge: { backgroundColor: Colors.tealSoft, borderColor: Colors.cardBorder },
+  foundBadge: { backgroundColor: colors.tealSoft, borderColor: colors.cardBorder },
   itemRefBadgeText: { fontSize: 9, fontWeight: '800', letterSpacing: 0.5 },
 
-  separator: { height: 1, backgroundColor: Colors.glassBorder, marginLeft: Spacing.xl + 52 + 12 },
+  separator: { height: 1, backgroundColor: colors.glassBorder, marginLeft: Spacing.xl + 52 + 12 },
 
   empty: { alignItems: 'center', paddingTop: 80 },
   emptyIcon: { fontSize: 48, marginBottom: 16 },
-  emptyTitle: { fontSize: 18, fontWeight: '700', color: Colors.textPrimary, marginBottom: 6 },
-  emptySubtitle: { fontSize: 14, color: Colors.textMuted },
+  emptyTitle: { fontSize: 18, fontWeight: '700', color: colors.textPrimary, marginBottom: 6 },
+  emptySubtitle: { fontSize: 14, color: colors.textMuted },
 });

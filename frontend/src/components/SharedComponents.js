@@ -3,8 +3,13 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, BorderRadius, Typography, Spacing, Shadows } from '../theme';
+import { useTheme } from '../theme/ThemeContext';
+import { makeShadows } from '../theme/colors';
 
 export const FindlyLogo = ({ size = 'md', showTagline = false }) => {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   const sizes = {
     sm: { icon: 20, text: 20, tagline: 11 },
     md: { icon: 28, text: 26, tagline: 13 },
@@ -19,7 +24,7 @@ export const FindlyLogo = ({ size = 'md', showTagline = false }) => {
       <View style={styles.logoRow}>
         <View style={[styles.iconWrapper, { width: s.icon + 16, height: s.icon + 16, borderRadius: (s.icon + 16) / 2 }]}>
           <LinearGradient
-            colors={Colors.gradientPrimary}
+            colors={colors.gradientPrimary}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={StyleSheet.absoluteFill}
@@ -40,6 +45,9 @@ export const FindlyLogo = ({ size = 'md', showTagline = false }) => {
 };
 
 export const GlassCard = ({ children, style, glowing = false }) => {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   return (
     <View style={[styles.glassCard, glowing && styles.glowingCard, style]}>
       {glowing && (
@@ -53,7 +61,11 @@ export const GlassCard = ({ children, style, glowing = false }) => {
   );
 };
 
-export const SectionHeader = ({ title, subtitle, action, onAction }) => (
+export const SectionHeader = ({ title, subtitle, action, onAction }) => {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
+  return (
   <View style={styles.sectionHeader}>
     <View style={styles.sectionTitleWrap}>
       <Text style={styles.sectionTitle}>{title}</Text>
@@ -65,12 +77,16 @@ export const SectionHeader = ({ title, subtitle, action, onAction }) => (
       </TouchableOpacity>
     )}
   </View>
-);
+)};
 
-export const AIBadge = ({ score, style }) => (
+export const AIBadge = ({ score, style }) => {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
+  return (
   <View style={[styles.aiBadgeWrapper, style]}>
     <LinearGradient
-      colors={Colors.gradientPrimary}
+      colors={colors.gradientPrimary}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 0 }}
       style={styles.aiBadge}
@@ -79,9 +95,13 @@ export const AIBadge = ({ score, style }) => (
       <Text style={styles.aiText}>AI Match: {score}%</Text>
     </LinearGradient>
   </View>
-);
+)};
 
-export const CategoryChip = ({ icon, label, active, onPress }) => (
+export const CategoryChip = ({ icon, label, active, onPress }) => {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
+  return (
   <TouchableOpacity
     onPress={onPress}
     activeOpacity={0.75}
@@ -89,7 +109,7 @@ export const CategoryChip = ({ icon, label, active, onPress }) => (
   >
     {active ? (
       <LinearGradient
-        colors={Colors.gradientPrimary}
+        colors={colors.gradientPrimary}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}
         style={styles.categoryChipGradient}
@@ -104,9 +124,13 @@ export const CategoryChip = ({ icon, label, active, onPress }) => (
       </View>
     )}
   </TouchableOpacity>
-);
+)};
 
-export const SkeletonLoader = ({ width, height, style }) => (
+export const SkeletonLoader = ({ width, height, style }) => {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
+  return (
   <View
     style={[
       styles.skeleton,
@@ -114,9 +138,13 @@ export const SkeletonLoader = ({ width, height, style }) => (
       style,
     ]}
   />
-);
+)};
 
-export const EmptyState = ({ icon, title, subtitle, action, onAction }) => (
+export const EmptyState = ({ icon, title, subtitle, action, onAction }) => {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
+  return (
   <View style={styles.emptyState}>
     <View style={styles.emptyIconWrap}>
       <LinearGradient
@@ -133,9 +161,9 @@ export const EmptyState = ({ icon, title, subtitle, action, onAction }) => (
       </TouchableOpacity>
     )}
   </View>
-);
+)};
 
-const styles = StyleSheet.create({
+const makeStyles = (colors, shadows) => StyleSheet.create({
   // Logo
   logoContainer: { alignItems: 'center' },
   logoRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
@@ -143,35 +171,35 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
-    ...Shadows.teal,
+    ...shadows.teal,
   },
   logoText: {
     fontWeight: Typography.fontWeight.black,
-    color: Colors.textPrimary,
+    color: colors.textPrimary,
     letterSpacing: -0.5,
   },
-  logoAccent: { color: Colors.teal },
+  logoAccent: { color: colors.teal },
   tagline: {
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: 8,
     fontWeight: Typography.fontWeight.regular,
   },
   taglineAccent: {
-    color: Colors.teal,
+    color: colors.teal,
     fontWeight: Typography.fontWeight.semiBold,
   },
 
   // Glass Card
   glassCard: {
-    backgroundColor: Colors.glassBg,
+    backgroundColor: colors.glassBg,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     overflow: 'hidden',
-    ...Shadows.card,
+    ...shadows.card,
   },
   glowingCard: {
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
   },
 
   // Section Header
@@ -185,16 +213,16 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: Typography.fontSize.md,
     fontWeight: Typography.fontWeight.bold,
-    color: Colors.textPrimary,
+    color: colors.textPrimary,
   },
   sectionSubtitle: {
     fontSize: Typography.fontSize.xs,
-    color: Colors.textMuted,
+    color: colors.textMuted,
     marginTop: 2,
   },
   sectionAction: {
     fontSize: Typography.fontSize.sm,
-    color: Colors.teal,
+    color: colors.teal,
     fontWeight: Typography.fontWeight.medium,
   },
 
@@ -218,7 +246,7 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.full,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     marginRight: Spacing.sm,
   },
   categoryChipActive: {
@@ -237,12 +265,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 8,
     gap: 5,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
   },
   chipIcon: { fontSize: 14 },
   chipLabel: {
     fontSize: Typography.fontSize.sm,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     fontWeight: Typography.fontWeight.medium,
   },
   chipIconActive: { fontSize: 14 },
@@ -254,7 +282,7 @@ const styles = StyleSheet.create({
 
   // Skeleton
   skeleton: {
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     borderRadius: BorderRadius.sm,
   },
 
@@ -273,18 +301,18 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     marginBottom: Spacing.base,
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
   },
   emptyIcon: { fontSize: 32 },
   emptyTitle: {
     fontSize: Typography.fontSize.md,
     fontWeight: Typography.fontWeight.semiBold,
-    color: Colors.textPrimary,
+    color: colors.textPrimary,
     marginBottom: Spacing.sm,
   },
   emptySubtitle: {
     fontSize: Typography.fontSize.sm,
-    color: Colors.textMuted,
+    color: colors.textMuted,
     textAlign: 'center',
     lineHeight: 20,
   },
@@ -292,13 +320,13 @@ const styles = StyleSheet.create({
     marginTop: Spacing.base,
     paddingHorizontal: Spacing.xl,
     paddingVertical: Spacing.sm,
-    backgroundColor: Colors.tealSoft,
+    backgroundColor: colors.tealSoft,
     borderRadius: BorderRadius.full,
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
   },
   emptyActionText: {
-    color: Colors.teal,
+    color: colors.teal,
     fontSize: Typography.fontSize.sm,
     fontWeight: Typography.fontWeight.medium,
   },

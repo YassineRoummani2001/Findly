@@ -11,6 +11,8 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, BorderRadius, Shadows } from '../../theme';
+import { useTheme } from '../../theme/ThemeContext';
+import { makeShadows } from '../../theme/colors';
 import { MOCK_ITEMS } from '../../data/mockData';
 
 const { width } = Dimensions.get('window');
@@ -22,11 +24,14 @@ const AI_MATCHES = [
 ];
 
 export default function AIMatchScreen({ navigation }) {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   const [selected, setSelected] = useState(null);
 
   return (
     <View style={styles.container}>
-      <LinearGradient colors={Colors.gradientBackground} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={colors.gradientBackground} style={StyleSheet.absoluteFill} />
 
       {/* Animated background */}
       <View style={styles.bgGlow1} />
@@ -36,12 +41,12 @@ export default function AIMatchScreen({ navigation }) {
       <View style={styles.header}>
         <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
           <View style={styles.backBtnInner}>
-            <Ionicons name="arrow-back" size={20} color={Colors.textSecondary} />
+            <Ionicons name="arrow-back" size={20} color={colors.textSecondary} />
           </View>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>AI Matches</Text>
         <View style={styles.aiBadgeHeader}>
-          <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+          <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
           <Ionicons name="sparkles" size={14} color="#040810" />
           <Text style={styles.aiBadgeText}>LIVE</Text>
         </View>
@@ -56,7 +61,7 @@ export default function AIMatchScreen({ navigation }) {
           />
           {/* Central node */}
           <View style={styles.centralNode}>
-            <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+            <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
             <Ionicons name="sparkles" size={36} color="#040810" />
           </View>
           {/* Ring */}
@@ -103,9 +108,9 @@ export default function AIMatchScreen({ navigation }) {
 
         {/* Stats row */}
         <View style={styles.statsRow}>
-          <StatCard icon="🎯" value="3" label="Matches" color={Colors.teal} />
-          <StatCard icon="📍" value="12" label="Nearby" color={Colors.blue} />
-          <StatCard icon="⚡" value="2s" label="Scan time" color={Colors.indigo} />
+          <StatCard icon="🎯" value="3" label="Matches" color={colors.teal} />
+          <StatCard icon="📍" value="12" label="Nearby" color={colors.blue} />
+          <StatCard icon="⚡" value="2s" label="Scan time" color={colors.indigo} />
         </View>
 
         {/* Matches */}
@@ -125,8 +130,8 @@ export default function AIMatchScreen({ navigation }) {
               />
             )}
             {/* Rank badge */}
-            <View style={[styles.rankBadge, { backgroundColor: i === 0 ? 'rgba(245,158,11,0.2)' : Colors.surfaceElevated }]}>
-              <Text style={[styles.rankText, { color: i === 0 ? Colors.warning : Colors.textMuted }]}>
+            <View style={[styles.rankBadge, { backgroundColor: i === 0 ? 'rgba(245,158,11,0.2)' : colors.surfaceElevated }]}>
+              <Text style={[styles.rankText, { color: i === 0 ? colors.warning : colors.textMuted }]}>
                 #{i + 1}
               </Text>
             </View>
@@ -147,7 +152,7 @@ export default function AIMatchScreen({ navigation }) {
             <View style={styles.matchInfo}>
               <Text style={styles.matchTitle}>{match.title}</Text>
               <Text style={styles.matchLocation}>
-                <Ionicons name="location-outline" size={11} color={Colors.textMuted} /> {match.location}
+                <Ionicons name="location-outline" size={11} color={colors.textMuted} /> {match.location}
               </Text>
               <View style={styles.matchReasonChip}>
                 <Text style={styles.matchReasonText}>{match.matchReason}</Text>
@@ -160,16 +165,16 @@ export default function AIMatchScreen({ navigation }) {
                 <LinearGradient
                   colors={
                     match.matchScore >= 85
-                      ? Colors.gradientPrimary
+                      ? colors.gradientPrimary
                       : match.matchScore >= 70
-                      ? [Colors.blue, Colors.indigo]
+                      ? [colors.blue, colors.indigo]
                       : ['#F59E0B', '#D97706']
                   }
                   style={StyleSheet.absoluteFill}
                 />
                 <Text style={styles.matchScoreText}>{match.matchScore}%</Text>
               </View>
-              <Ionicons name="chevron-forward" size={16} color={Colors.textMuted} />
+              <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
             </View>
           </TouchableOpacity>
         ))}
@@ -181,7 +186,7 @@ export default function AIMatchScreen({ navigation }) {
             style={StyleSheet.absoluteFill}
           />
           <View style={styles.recommendHeader}>
-            <Ionicons name="bulb" size={18} color={Colors.warning} />
+            <Ionicons name="bulb" size={18} color={colors.warning} />
             <Text style={styles.recommendTitle}>AI Recommendations</Text>
           </View>
           {[
@@ -202,6 +207,9 @@ export default function AIMatchScreen({ navigation }) {
 }
 
 function StatCard({ icon, value, label, color }) {
+  const { colors } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   return (
     <View style={styles.statCard}>
       <LinearGradient
@@ -215,8 +223,8 @@ function StatCard({ icon, value, label, color }) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+const makeStyles = (colors, shadows) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
   bgGlow1: {
     position: 'absolute',
     top: -50,
@@ -248,13 +256,13 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  headerTitle: { flex: 1, fontSize: 20, fontWeight: '800', color: Colors.textPrimary },
+  headerTitle: { flex: 1, fontSize: 20, fontWeight: '800', color: colors.textPrimary },
   aiBadgeHeader: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -273,7 +281,7 @@ const styles = StyleSheet.create({
     height: 240,
     borderRadius: BorderRadius['2xl'],
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
     marginBottom: Spacing.base,
     overflow: 'hidden',
     alignItems: 'center',
@@ -287,7 +295,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 2,
-    ...Shadows.teal,
+    ...shadows.teal,
   },
   nodeRing: {
     position: 'absolute',
@@ -325,24 +333,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
     overflow: 'hidden',
   },
   satelliteScore: {
     marginTop: 3,
-    backgroundColor: Colors.tealSoft,
+    backgroundColor: colors.tealSoft,
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: BorderRadius.full,
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
   },
-  satelliteScoreText: { fontSize: 10, fontWeight: '800', color: Colors.teal },
+  satelliteScoreText: { fontSize: 10, fontWeight: '800', color: colors.teal },
   heroLabel: {
     position: 'absolute',
     bottom: 12,
     fontSize: 12,
-    color: Colors.textMuted,
+    color: colors.textMuted,
     fontWeight: '500',
   },
 
@@ -354,19 +362,19 @@ const styles = StyleSheet.create({
     padding: Spacing.md,
     borderRadius: BorderRadius.lg,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     overflow: 'hidden',
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     gap: 2,
   },
   statIcon: { fontSize: 20, marginBottom: 2 },
   statValue: { fontSize: 22, fontWeight: '900' },
-  statLabel: { fontSize: 11, color: Colors.textMuted, fontWeight: '500' },
+  statLabel: { fontSize: 11, color: colors.textMuted, fontWeight: '500' },
 
   sectionTitle: {
     fontSize: 17,
     fontWeight: '800',
-    color: Colors.textPrimary,
+    color: colors.textPrimary,
     marginBottom: Spacing.md,
   },
 
@@ -377,13 +385,13 @@ const styles = StyleSheet.create({
     gap: 12,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     padding: Spacing.md,
     marginBottom: Spacing.sm,
     overflow: 'hidden',
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
   },
-  matchCardSelected: { borderColor: Colors.cardBorder },
+  matchCardSelected: { borderColor: colors.cardBorder },
   rankBadge: {
     width: 28,
     height: 28,
@@ -400,21 +408,21 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
   },
   matchInfo: { flex: 1 },
-  matchTitle: { fontSize: 14, fontWeight: '700', color: Colors.textPrimary, marginBottom: 3 },
-  matchLocation: { fontSize: 12, color: Colors.textMuted, marginBottom: 5 },
+  matchTitle: { fontSize: 14, fontWeight: '700', color: colors.textPrimary, marginBottom: 3 },
+  matchLocation: { fontSize: 12, color: colors.textMuted, marginBottom: 5 },
   matchReasonChip: {
-    backgroundColor: Colors.tealSoft,
+    backgroundColor: colors.tealSoft,
     alignSelf: 'flex-start',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: BorderRadius.full,
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
   },
-  matchReasonText: { fontSize: 10, color: Colors.teal, fontWeight: '600' },
+  matchReasonText: { fontSize: 10, color: colors.teal, fontWeight: '600' },
   matchScoreWrap: { alignItems: 'center', gap: 4 },
   matchScoreRing: {
     width: 46,
@@ -430,7 +438,7 @@ const styles = StyleSheet.create({
   recommendCard: {
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
     padding: Spacing.base,
     overflow: 'hidden',
     marginTop: Spacing.sm,
@@ -442,13 +450,13 @@ const styles = StyleSheet.create({
     gap: 8,
     marginBottom: 4,
   },
-  recommendTitle: { fontSize: 15, fontWeight: '700', color: Colors.textPrimary },
+  recommendTitle: { fontSize: 15, fontWeight: '700', color: colors.textPrimary },
   tip: {
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     borderRadius: BorderRadius.md,
     padding: 10,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
   },
-  tipText: { fontSize: 13, color: Colors.textSecondary, lineHeight: 18 },
+  tipText: { fontSize: 13, color: colors.textSecondary, lineHeight: 18 },
 });

@@ -10,6 +10,8 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, BorderRadius, Shadows } from '../../theme';
+import { useTheme } from '../../theme/ThemeContext';
+import { makeShadows } from '../../theme/colors';
 import { MOCK_ITEMS } from '../../data/mockData';
 
 const { width, height } = Dimensions.get('window');
@@ -23,6 +25,9 @@ const PINS = [
 ];
 
 export default function MapViewScreen({ navigation }) {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   const [activePin, setActivePin] = useState(null);
   const [filter, setFilter] = useState('all');
 
@@ -98,7 +103,7 @@ export default function MapViewScreen({ navigation }) {
             >
               {activePin === pin.id && (
                 <LinearGradient
-                  colors={pin.type === 'lost' ? ['rgba(239,68,68,0.3)', 'rgba(239,68,68,0.1)'] : Colors.gradientPrimary}
+                  colors={pin.type === 'lost' ? ['rgba(239,68,68,0.3)', 'rgba(239,68,68,0.1)'] : colors.gradientPrimary}
                   style={StyleSheet.absoluteFill}
                 />
               )}
@@ -106,7 +111,7 @@ export default function MapViewScreen({ navigation }) {
               <View
                 style={[
                   styles.pinCount,
-                  { backgroundColor: pin.type === 'lost' ? Colors.danger : Colors.teal },
+                  { backgroundColor: pin.type === 'lost' ? colors.danger : colors.teal },
                 ]}
               >
                 <Text style={styles.pinCountText}>{pin.count}</Text>
@@ -119,7 +124,7 @@ export default function MapViewScreen({ navigation }) {
         <View style={styles.userLocation}>
           <View style={styles.userPulse} />
           <View style={styles.userDot}>
-            <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+            <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
           </View>
         </View>
       </View>
@@ -132,7 +137,7 @@ export default function MapViewScreen({ navigation }) {
         />
         <View style={styles.topRow}>
           <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
-            <Ionicons name="arrow-back" size={20} color={Colors.textPrimary} />
+            <Ionicons name="arrow-back" size={20} color={colors.textPrimary} />
           </TouchableOpacity>
 
           <View style={styles.searchPill}>
@@ -140,12 +145,12 @@ export default function MapViewScreen({ navigation }) {
               colors={['rgba(14,21,32,0.95)', 'rgba(10,16,26,0.9)']}
               style={StyleSheet.absoluteFill}
             />
-            <Ionicons name="search" size={16} color={Colors.textMuted} />
+            <Ionicons name="search" size={16} color={colors.textMuted} />
             <Text style={styles.searchPillText}>Search this area...</Text>
           </View>
 
           <TouchableOpacity style={styles.filterBtn}>
-            <Ionicons name="options-outline" size={20} color={Colors.teal} />
+            <Ionicons name="options-outline" size={20} color={colors.teal} />
           </TouchableOpacity>
         </View>
 
@@ -158,7 +163,7 @@ export default function MapViewScreen({ navigation }) {
               onPress={() => setFilter(f)}
             >
               {filter === f && (
-                <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+                <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
               )}
               <Text style={[styles.filterChipText, filter === f && styles.filterChipTextActive]}>
                 {f === 'all' ? '✨ All' : f === 'lost' ? '❌ Lost' : '✅ Found'}
@@ -175,12 +180,12 @@ export default function MapViewScreen({ navigation }) {
           style={StyleSheet.absoluteFill}
         />
         <View style={styles.legendItem}>
-          <View style={[styles.legendDot, { backgroundColor: Colors.danger }]} />
+          <View style={[styles.legendDot, { backgroundColor: colors.danger }]} />
           <Text style={styles.legendText}>Lost</Text>
         </View>
         <View style={styles.legendDivider} />
         <View style={styles.legendItem}>
-          <View style={[styles.legendDot, { backgroundColor: Colors.teal }]} />
+          <View style={[styles.legendDot, { backgroundColor: colors.teal }]} />
           <Text style={styles.legendText}>Found</Text>
         </View>
         <View style={styles.legendDivider} />
@@ -214,16 +219,16 @@ export default function MapViewScreen({ navigation }) {
             <View style={{ flex: 1 }}>
               <Text style={styles.bottomCardTitle}>{activeItem.title}</Text>
               <Text style={styles.bottomCardLocation}>
-                <Ionicons name="location-outline" size={12} color={Colors.textMuted} /> {activeItem.location}
+                <Ionicons name="location-outline" size={12} color={colors.textMuted} /> {activeItem.location}
               </Text>
               <Text style={styles.bottomCardTime}>{activeItem.time}</Text>
             </View>
             <View style={styles.bottomCardScore}>
-              <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+              <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
               <Ionicons name="sparkles" size={10} color="#040810" />
               <Text style={styles.bottomCardScoreText}>{activeItem.aiScore}%</Text>
             </View>
-            <Ionicons name="chevron-forward" size={18} color={Colors.textMuted} />
+            <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
           </View>
         </TouchableOpacity>
       )}
@@ -235,21 +240,21 @@ export default function MapViewScreen({ navigation }) {
             colors={['rgba(14,21,32,0.95)', 'rgba(10,16,26,0.9)']}
             style={StyleSheet.absoluteFill}
           />
-          <Ionicons name="navigate" size={20} color={Colors.teal} />
+          <Ionicons name="navigate" size={20} color={colors.teal} />
         </TouchableOpacity>
         <TouchableOpacity style={styles.fabSmall}>
           <LinearGradient
             colors={['rgba(14,21,32,0.95)', 'rgba(10,16,26,0.9)']}
             style={StyleSheet.absoluteFill}
           />
-          <Ionicons name="layers-outline" size={20} color={Colors.textPrimary} />
+          <Ionicons name="layers-outline" size={20} color={colors.textPrimary} />
         </TouchableOpacity>
       </View>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors, shadows) => StyleSheet.create({
   container: { flex: 1, backgroundColor: '#050D1A' },
 
   // Map
@@ -306,14 +311,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 2,
     overflow: 'hidden',
-    ...Shadows.card,
+    ...shadows.card,
   },
   lostPin: {
     borderColor: 'rgba(239,68,68,0.6)',
     backgroundColor: 'rgba(239,68,68,0.15)',
   },
   foundPin: {
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
     backgroundColor: 'rgba(0,229,204,0.12)',
   },
   pinActive: { borderWidth: 2.5 },
@@ -356,7 +361,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     borderWidth: 2,
     borderColor: '#050D1A',
-    ...Shadows.teal,
+    ...shadows.teal,
   },
 
   // Top overlay
@@ -381,7 +386,7 @@ const styles = StyleSheet.create({
     borderRadius: 21,
     backgroundColor: 'rgba(14,21,32,0.9)',
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -394,17 +399,17 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: BorderRadius.full,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     overflow: 'hidden',
   },
-  searchPillText: { fontSize: 14, color: Colors.textPlaceholder },
+  searchPillText: { fontSize: 14, color: colors.textPlaceholder },
   filterBtn: {
     width: 42,
     height: 42,
     borderRadius: 21,
     backgroundColor: 'rgba(14,21,32,0.9)',
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -419,7 +424,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   filterChipActive: { borderColor: 'transparent' },
-  filterChipText: { fontSize: 13, color: Colors.textSecondary, fontWeight: '600' },
+  filterChipText: { fontSize: 13, color: colors.textSecondary, fontWeight: '600' },
   filterChipTextActive: { color: '#040810', fontWeight: '700' },
 
   // Legend
@@ -434,13 +439,13 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: BorderRadius.full,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     overflow: 'hidden',
   },
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   legendDot: { width: 8, height: 8, borderRadius: 4 },
-  legendText: { fontSize: 11, color: Colors.textSecondary, fontWeight: '500' },
-  legendDivider: { width: 1, height: 12, backgroundColor: Colors.glassBorder },
+  legendText: { fontSize: 11, color: colors.textSecondary, fontWeight: '500' },
+  legendDivider: { width: 1, height: 12, backgroundColor: colors.glassBorder },
 
   // Bottom card
   bottomCard: {
@@ -453,7 +458,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderLeftWidth: 1,
     borderRightWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     overflow: 'hidden',
     paddingHorizontal: Spacing.xl,
     paddingVertical: Spacing.base,
@@ -472,11 +477,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
   },
-  bottomCardTitle: { fontSize: 15, fontWeight: '700', color: Colors.textPrimary, marginBottom: 3 },
-  bottomCardLocation: { fontSize: 12, color: Colors.textMuted, marginBottom: 2 },
-  bottomCardTime: { fontSize: 11, color: Colors.teal, fontWeight: '500' },
+  bottomCardTitle: { fontSize: 15, fontWeight: '700', color: colors.textPrimary, marginBottom: 3 },
+  bottomCardLocation: { fontSize: 12, color: colors.textMuted, marginBottom: 2 },
+  bottomCardTime: { fontSize: 11, color: colors.teal, fontWeight: '500' },
   bottomCardScore: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -503,8 +508,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     overflow: 'hidden',
-    ...Shadows.card,
+    ...shadows.card,
   },
 });

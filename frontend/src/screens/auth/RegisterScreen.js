@@ -11,10 +11,15 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, BorderRadius, Shadows } from '../../theme';
+import { useTheme } from '../../theme/ThemeContext';
+import { makeShadows } from '../../theme/colors';
 import { GradientButton } from '../../components/GradientButton';
 import { GlassInput } from '../../components/GlassInput';
 
 export default function RegisterScreen({ navigation }) {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -29,20 +34,20 @@ export default function RegisterScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <LinearGradient colors={Colors.gradientBackground} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={colors.gradientBackground} style={StyleSheet.absoluteFill} />
       <View style={styles.topGlow} />
 
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
             <View style={styles.backBtnInner}>
-              <Ionicons name="arrow-back" size={20} color={Colors.textSecondary} />
+              <Ionicons name="arrow-back" size={20} color={colors.textSecondary} />
             </View>
           </TouchableOpacity>
 
           <View style={styles.header}>
             <View style={styles.logoIcon}>
-              <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+              <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
               <Ionicons name="person-add" size={26} color="#040810" />
             </View>
             <Text style={styles.heading}>Create account</Text>
@@ -61,7 +66,7 @@ export default function RegisterScreen({ navigation }) {
                 value={form.name}
                 onChangeText={(v) => setForm({ ...form, name: v })}
                 autoCapitalize="words"
-                icon={<Ionicons name="person-outline" size={18} color={Colors.textMuted} />}
+                icon={<Ionicons name="person-outline" size={18} color={colors.textMuted} />}
               />
               <GlassInput
                 label="Email"
@@ -69,7 +74,7 @@ export default function RegisterScreen({ navigation }) {
                 value={form.email}
                 onChangeText={(v) => setForm({ ...form, email: v })}
                 keyboardType="email-address"
-                icon={<Ionicons name="mail-outline" size={18} color={Colors.textMuted} />}
+                icon={<Ionicons name="mail-outline" size={18} color={colors.textMuted} />}
               />
               <GlassInput
                 label="Password"
@@ -77,12 +82,12 @@ export default function RegisterScreen({ navigation }) {
                 value={form.password}
                 onChangeText={(v) => setForm({ ...form, password: v })}
                 secureTextEntry={!showPassword}
-                icon={<Ionicons name="lock-closed-outline" size={18} color={Colors.textMuted} />}
+                icon={<Ionicons name="lock-closed-outline" size={18} color={colors.textMuted} />}
                 rightIcon={
                   <Ionicons
                     name={showPassword ? 'eye-off-outline' : 'eye-outline'}
                     size={18}
-                    color={Colors.textMuted}
+                    color={colors.textMuted}
                   />
                 }
                 onRightIconPress={() => setShowPassword(!showPassword)}
@@ -131,7 +136,7 @@ export default function RegisterScreen({ navigation }) {
                     colors={['rgba(255,255,255,0.05)', 'rgba(255,255,255,0.02)']}
                     style={StyleSheet.absoluteFill}
                   />
-                  <Ionicons name="logo-google" size={22} color={Colors.textPrimary} />
+                  <Ionicons name="logo-google" size={22} color={colors.textPrimary} />
                   <Text style={styles.socialBtnText}>Google</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.socialBtn}>
@@ -139,7 +144,7 @@ export default function RegisterScreen({ navigation }) {
                     colors={['rgba(255,255,255,0.05)', 'rgba(255,255,255,0.02)']}
                     style={StyleSheet.absoluteFill}
                   />
-                  <Ionicons name="logo-apple" size={22} color={Colors.textPrimary} />
+                  <Ionicons name="logo-apple" size={22} color={colors.textPrimary} />
                   <Text style={styles.socialBtnText}>Apple</Text>
                 </TouchableOpacity>
               </View>
@@ -158,8 +163,8 @@ export default function RegisterScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+const makeStyles = (colors, shadows) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
   topGlow: {
     position: 'absolute',
     top: -80,
@@ -175,9 +180,9 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -190,16 +195,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     overflow: 'hidden',
     marginBottom: Spacing.base,
-    ...Shadows.teal,
+    ...shadows.teal,
   },
-  heading: { fontSize: 32, fontWeight: '800', color: Colors.textPrimary, letterSpacing: -0.5, marginBottom: 6 },
-  subheading: { fontSize: 15, color: Colors.textSecondary },
+  heading: { fontSize: 32, fontWeight: '800', color: colors.textPrimary, letterSpacing: -0.5, marginBottom: 6 },
+  subheading: { fontSize: 15, color: colors.textSecondary },
   card: {
     borderRadius: BorderRadius['2xl'],
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     overflow: 'hidden',
-    ...Shadows.card,
+    ...shadows.card,
     marginBottom: Spacing.xl,
   },
   cardInner: { padding: Spacing.xl },
@@ -208,14 +213,14 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 3,
     borderRadius: 2,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
   },
-  strengthActive: { backgroundColor: Colors.warning },
-  strengthStrong: { backgroundColor: Colors.success },
-  strengthLabel: { fontSize: 11, color: Colors.textMuted, marginBottom: Spacing.sm },
+  strengthActive: { backgroundColor: colors.warning },
+  strengthStrong: { backgroundColor: colors.success },
+  strengthLabel: { fontSize: 11, color: colors.textMuted, marginBottom: Spacing.sm },
   divider: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, marginVertical: Spacing.lg },
-  dividerLine: { flex: 1, height: 1, backgroundColor: Colors.glassBorder },
-  dividerText: { fontSize: 12, color: Colors.textMuted, fontWeight: '500' },
+  dividerLine: { flex: 1, height: 1, backgroundColor: colors.glassBorder },
+  dividerText: { fontSize: 12, color: colors.textMuted, fontWeight: '500' },
   socialRow: { flexDirection: 'row', gap: Spacing.md },
   socialBtn: {
     flex: 1,
@@ -226,11 +231,11 @@ const styles = StyleSheet.create({
     paddingVertical: 13,
     borderRadius: BorderRadius.lg,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     overflow: 'hidden',
   },
-  socialBtnText: { fontSize: 14, color: Colors.textPrimary, fontWeight: '500' },
+  socialBtnText: { fontSize: 14, color: colors.textPrimary, fontWeight: '500' },
   loginRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center' },
-  loginPrompt: { color: Colors.textMuted, fontSize: 14 },
-  loginLink: { color: Colors.teal, fontSize: 14, fontWeight: '600' },
+  loginPrompt: { color: colors.textMuted, fontSize: 14 },
+  loginLink: { color: colors.teal, fontSize: 14, fontWeight: '600' },
 });

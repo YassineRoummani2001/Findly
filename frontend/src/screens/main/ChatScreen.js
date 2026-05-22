@@ -13,11 +13,16 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, BorderRadius, Shadows } from '../../theme';
+import { useTheme } from '../../theme/ThemeContext';
+import { makeShadows } from '../../theme/colors';
 import { CHAT_MESSAGES } from '../../data/mockData';
 
 const { width } = Dimensions.get('window');
 
 export default function ChatScreen({ navigation, route }) {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   const conversation = route?.params?.conversation;
   const user = conversation?.user || { name: 'Youssef K.', initials: 'YK' };
   const item = conversation?.item;
@@ -41,17 +46,17 @@ export default function ChatScreen({ navigation, route }) {
 
   return (
     <View style={styles.container}>
-      <LinearGradient colors={Colors.gradientBackground} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={colors.gradientBackground} style={StyleSheet.absoluteFill} />
 
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
-          <Ionicons name="arrow-back" size={20} color={Colors.textPrimary} />
+          <Ionicons name="arrow-back" size={20} color={colors.textPrimary} />
         </TouchableOpacity>
 
         <View style={styles.headerUser}>
           <View style={styles.headerAvatar}>
-            <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+            <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
             <Text style={styles.headerAvatarText}>{user.initials}</Text>
             <View style={styles.onlineDot} />
           </View>
@@ -63,10 +68,10 @@ export default function ChatScreen({ navigation, route }) {
 
         <View style={styles.headerActions}>
           <TouchableOpacity style={styles.headerAction}>
-            <Ionicons name="call-outline" size={20} color={Colors.textSecondary} />
+            <Ionicons name="call-outline" size={20} color={colors.textSecondary} />
           </TouchableOpacity>
           <TouchableOpacity style={styles.headerAction}>
-            <Ionicons name="ellipsis-horizontal" size={20} color={Colors.textSecondary} />
+            <Ionicons name="ellipsis-horizontal" size={20} color={colors.textSecondary} />
           </TouchableOpacity>
         </View>
       </View>
@@ -90,7 +95,7 @@ export default function ChatScreen({ navigation, route }) {
             <Text style={styles.itemBannerTitle}>About: {item.title}</Text>
             <Text style={styles.itemBannerSub}>{item.location}</Text>
           </View>
-          <Ionicons name="chevron-forward" size={16} color={Colors.teal} />
+          <Ionicons name="chevron-forward" size={16} color={colors.teal} />
         </TouchableOpacity>
       )}
 
@@ -107,14 +112,14 @@ export default function ChatScreen({ navigation, route }) {
             <View style={[styles.messageRow, isMe && styles.messageRowMe]}>
               {!isMe && (
                 <View style={styles.msgAvatar}>
-                  <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+                  <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
                   <Text style={styles.msgAvatarText}>{user.initials[0]}</Text>
                 </View>
               )}
               <View style={[styles.bubble, isMe ? styles.bubbleMe : styles.bubbleThem]}>
                 {isMe ? (
                   <LinearGradient
-                    colors={Colors.gradientPrimary}
+                    colors={colors.gradientPrimary}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 0 }}
                     style={StyleSheet.absoluteFill}
@@ -140,7 +145,7 @@ export default function ChatScreen({ navigation, route }) {
 
       {/* Secure badge */}
       <View style={styles.securedBadge}>
-        <Ionicons name="lock-closed" size={11} color={Colors.success} />
+        <Ionicons name="lock-closed" size={11} color={colors.success} />
         <Text style={styles.securedText}>End-to-end encrypted</Text>
       </View>
 
@@ -152,13 +157,13 @@ export default function ChatScreen({ navigation, route }) {
             style={StyleSheet.absoluteFill}
           />
           <TouchableOpacity style={styles.attachBtn}>
-            <Ionicons name="attach" size={22} color={Colors.textMuted} />
+            <Ionicons name="attach" size={22} color={colors.textMuted} />
           </TouchableOpacity>
           <View style={styles.inputWrap}>
             <TextInput
               style={styles.input}
               placeholder="Type a message..."
-              placeholderTextColor={Colors.textPlaceholder}
+              placeholderTextColor={colors.textPlaceholder}
               value={input}
               onChangeText={setInput}
               multiline
@@ -166,12 +171,12 @@ export default function ChatScreen({ navigation, route }) {
           </View>
           {input.length > 0 ? (
             <TouchableOpacity style={styles.sendBtn} onPress={sendMessage}>
-              <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+              <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
               <Ionicons name="send" size={18} color="#040810" />
             </TouchableOpacity>
           ) : (
             <TouchableOpacity style={styles.emojiBtn}>
-              <Ionicons name="happy-outline" size={22} color={Colors.textMuted} />
+              <Ionicons name="happy-outline" size={22} color={colors.textMuted} />
             </TouchableOpacity>
           )}
         </View>
@@ -180,8 +185,8 @@ export default function ChatScreen({ navigation, route }) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+const makeStyles = (colors, shadows) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
 
   header: {
     flexDirection: 'row',
@@ -190,16 +195,16 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
     paddingHorizontal: Spacing.xl,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.glassBorder,
+    borderBottomColor: colors.glassBorder,
     gap: 12,
   },
   backBtn: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -212,7 +217,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
-    ...Shadows.teal,
+    ...shadows.teal,
   },
   headerAvatarText: { fontSize: 18, fontWeight: '700', color: '#040810' },
   onlineDot: {
@@ -222,20 +227,20 @@ const styles = StyleSheet.create({
     width: 12,
     height: 12,
     borderRadius: 6,
-    backgroundColor: Colors.success,
+    backgroundColor: colors.success,
     borderWidth: 2,
-    borderColor: Colors.background,
+    borderColor: colors.background,
   },
-  headerName: { fontSize: 16, fontWeight: '700', color: Colors.textPrimary },
-  headerStatus: { fontSize: 12, color: Colors.success },
+  headerName: { fontSize: 16, fontWeight: '700', color: colors.textPrimary },
+  headerStatus: { fontSize: 12, color: colors.success },
   headerActions: { flexDirection: 'row', gap: 8 },
   headerAction: {
     width: 38,
     height: 38,
     borderRadius: 19,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -248,21 +253,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.xl,
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.glassBorder,
+    borderBottomColor: colors.glassBorder,
     overflow: 'hidden',
   },
   itemBannerEmoji: {
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
   },
-  itemBannerTitle: { fontSize: 13, fontWeight: '700', color: Colors.textPrimary, marginBottom: 1 },
-  itemBannerSub: { fontSize: 11, color: Colors.textMuted },
+  itemBannerTitle: { fontSize: 13, fontWeight: '700', color: colors.textPrimary, marginBottom: 1 },
+  itemBannerSub: { fontSize: 11, color: colors.textMuted },
 
   messagesList: { paddingHorizontal: Spacing.xl, paddingTop: 12, paddingBottom: 8 },
 
@@ -289,23 +294,23 @@ const styles = StyleSheet.create({
   },
   bubbleMe: {
     borderBottomRightRadius: 4,
-    ...Shadows.teal,
+    ...shadows.teal,
   },
   bubbleThem: {
     borderBottomLeftRadius: 4,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
-    ...Shadows.soft,
+    borderColor: colors.glassBorder,
+    ...shadows.soft,
   },
   bubbleText: {
     fontSize: 15,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     lineHeight: 22,
   },
   bubbleTextMe: { color: '#040810', fontWeight: '500' },
   bubbleTime: {
     fontSize: 10,
-    color: Colors.textMuted,
+    color: colors.textMuted,
     marginTop: 4,
     textAlign: 'right',
   },
@@ -319,7 +324,7 @@ const styles = StyleSheet.create({
     gap: 4,
     paddingVertical: 6,
   },
-  securedText: { fontSize: 11, color: Colors.success, fontWeight: '500' },
+  securedText: { fontSize: 11, color: colors.success, fontWeight: '500' },
 
   // Input
   inputBar: {
@@ -330,7 +335,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingBottom: Platform.OS === 'ios' ? 28 : 12,
     borderTopWidth: 1,
-    borderTopColor: Colors.glassBorder,
+    borderTopColor: colors.glassBorder,
     overflow: 'hidden',
   },
   attachBtn: {
@@ -342,15 +347,15 @@ const styles = StyleSheet.create({
   },
   inputWrap: {
     flex: 1,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     paddingHorizontal: Spacing.md,
     paddingVertical: 8,
     maxHeight: 120,
   },
-  input: { fontSize: 15, color: Colors.textPrimary },
+  input: { fontSize: 15, color: colors.textPrimary },
   sendBtn: {
     width: 40,
     height: 40,
@@ -358,7 +363,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    ...Shadows.teal,
+    ...shadows.teal,
   },
   emojiBtn: {
     width: 40,

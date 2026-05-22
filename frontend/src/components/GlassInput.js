@@ -7,6 +7,8 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { Colors, BorderRadius, Typography, Spacing } from '../theme';
+import { useTheme } from '../theme/ThemeContext';
+import { makeShadows } from '../theme/colors';
 
 export const GlassInput = ({
   label,
@@ -25,6 +27,9 @@ export const GlassInput = ({
   style,
   containerStyle,
 }) => {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   return (
     <View style={[styles.wrapper, containerStyle]}>
       {label && <Text style={styles.label}>{label}</Text>}
@@ -38,7 +43,7 @@ export const GlassInput = ({
             multiline && styles.multilineInput,
           ]}
           placeholder={placeholder}
-          placeholderTextColor={Colors.textPlaceholder}
+          placeholderTextColor={colors.textPlaceholder}
           value={value}
           onChangeText={onChangeText}
           secureTextEntry={secureTextEntry}
@@ -58,14 +63,14 @@ export const GlassInput = ({
   );
 };
 
-const styles = StyleSheet.create({
+const makeStyles = (colors, shadows) => StyleSheet.create({
   wrapper: {
     marginBottom: Spacing.md,
   },
   label: {
     fontSize: Typography.fontSize.sm,
     fontWeight: Typography.fontWeight.medium,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginBottom: Spacing.xs,
     letterSpacing: 0.3,
   },
@@ -74,18 +79,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: 'rgba(14,21,32,0.8)',
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     borderRadius: BorderRadius.lg,
     paddingHorizontal: Spacing.base,
     minHeight: 52,
   },
   inputError: {
-    borderColor: Colors.danger,
+    borderColor: colors.danger,
   },
   input: {
     flex: 1,
     fontSize: Typography.fontSize.base,
-    color: Colors.textPrimary,
+    color: colors.textPrimary,
     paddingVertical: 14,
   },
   inputWithIcon: {
@@ -107,7 +112,7 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: Typography.fontSize.xs,
-    color: Colors.danger,
+    color: colors.danger,
     marginTop: 4,
   },
 });

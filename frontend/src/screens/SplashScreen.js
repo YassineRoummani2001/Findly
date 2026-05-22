@@ -8,11 +8,16 @@ import {
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Colors, Typography, Spacing } from '../theme';
+import { useTheme } from '../theme/ThemeContext';
+import { makeShadows } from '../theme/colors';
 import { FindlyLogo } from '../components/SharedComponents';
 
 const { width, height } = Dimensions.get('window');
 
 export default function SplashScreen({ navigation }) {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const scaleAnim = useRef(new Animated.Value(0.75)).current;
   const glowAnim = useRef(new Animated.Value(0)).current;
@@ -144,7 +149,7 @@ export default function SplashScreen({ navigation }) {
           />
           <View style={styles.innerRing} />
           <LinearGradient
-            colors={Colors.gradientPrimary}
+            colors={colors.gradientPrimary}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.logoIconBg}
@@ -191,6 +196,9 @@ export default function SplashScreen({ navigation }) {
 }
 
 function LoadingDot({ delay }) {
+  const { colors } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   const anim = useRef(new Animated.Value(0.3)).current;
 
   useEffect(() => {
@@ -223,7 +231,7 @@ function LoadingDot({ delay }) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors, shadows) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#030609',
@@ -317,18 +325,18 @@ const styles = StyleSheet.create({
   appName: {
     fontSize: 52,
     fontWeight: '900',
-    color: Colors.textPrimary,
+    color: colors.textPrimary,
     letterSpacing: -1.5,
   },
   appNameAccent: {
-    color: Colors.teal,
+    color: colors.teal,
   },
 
   aiBadge: {
     borderRadius: 999,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
   },
   aiBadgeGrad: {
     flexDirection: 'row',
@@ -341,11 +349,11 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: Colors.teal,
+    backgroundColor: colors.teal,
   },
   aiBadgeText: {
     fontSize: 12,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     fontWeight: '500',
     letterSpacing: 0.3,
   },
@@ -358,12 +366,12 @@ const styles = StyleSheet.create({
   },
   tagline: {
     fontSize: 18,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     fontWeight: '400',
     letterSpacing: 0.2,
   },
   taglineAccent: {
-    color: Colors.teal,
+    color: colors.teal,
     fontWeight: '600',
   },
 
@@ -375,6 +383,6 @@ const styles = StyleSheet.create({
     width: 7,
     height: 7,
     borderRadius: 3.5,
-    backgroundColor: Colors.teal,
+    backgroundColor: colors.teal,
   },
 });

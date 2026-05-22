@@ -9,16 +9,23 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, BorderRadius } from '../../theme';
+import { useTheme } from '../../theme/ThemeContext';
+import { makeShadows } from '../../theme/colors';
 import { MOCK_NOTIFICATIONS } from '../../data/mockData';
 
-const NOTIF_ICONS = {
-  match: { icon: 'sparkles', color: Colors.teal, bg: 'rgba(0,229,204,0.12)', border: Colors.cardBorder },
-  contact: { icon: 'chatbubble-ellipses', color: Colors.blue, bg: 'rgba(59,130,246,0.12)', border: 'rgba(59,130,246,0.25)' },
-  found: { icon: 'checkmark-circle', color: Colors.success, bg: 'rgba(16,185,129,0.12)', border: 'rgba(16,185,129,0.25)' },
-  reminder: { icon: 'time', color: Colors.warning, bg: 'rgba(245,158,11,0.12)', border: 'rgba(245,158,11,0.25)' },
-};
 
 export default function NotificationsScreen({ navigation }) {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
+
+  const typeStyles = {
+    match: { icon: 'sparkles', color: colors.teal, bg: 'rgba(0,229,204,0.12)', border: colors.cardBorder },
+    contact: { icon: 'chatbubble-ellipses', color: colors.blue, bg: 'rgba(59,130,246,0.12)', border: 'rgba(59,130,246,0.25)' },
+    found: { icon: 'checkmark-circle', color: colors.success, bg: 'rgba(16,185,129,0.12)', border: 'rgba(16,185,129,0.25)' },
+    reminder: { icon: 'time', color: colors.warning, bg: 'rgba(245,158,11,0.12)', border: 'rgba(245,158,11,0.25)' },
+  };
+
   const [notifications, setNotifications] = useState(MOCK_NOTIFICATIONS);
 
   const markAllRead = () => {
@@ -29,12 +36,12 @@ export default function NotificationsScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <LinearGradient colors={Colors.gradientBackground} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={colors.gradientBackground} style={StyleSheet.absoluteFill} />
 
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
-          <Ionicons name="arrow-back" size={20} color={Colors.textPrimary} />
+          <Ionicons name="arrow-back" size={20} color={colors.textPrimary} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Notifications</Text>
         {unreadCount > 0 && (
@@ -51,7 +58,7 @@ export default function NotificationsScreen({ navigation }) {
             colors={['rgba(0,229,204,0.1)', 'rgba(0,229,204,0.04)']}
             style={StyleSheet.absoluteFill}
           />
-          <Ionicons name="sparkles" size={14} color={Colors.teal} />
+          <Ionicons name="sparkles" size={14} color={colors.teal} />
           <Text style={styles.unreadBannerText}>
             {unreadCount} new notification{unreadCount > 1 ? 's' : ''}
           </Text>
@@ -63,7 +70,7 @@ export default function NotificationsScreen({ navigation }) {
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ paddingTop: Spacing.sm, paddingBottom: 100 }}
         renderItem={({ item }) => {
-          const style = NOTIF_ICONS[item.type] || NOTIF_ICONS.match;
+          const style = typeStyles[item.type] || typeStyles.match;
           return (
             <TouchableOpacity
               style={[styles.notifItem, !item.read && styles.notifItemUnread]}
@@ -96,7 +103,7 @@ export default function NotificationsScreen({ navigation }) {
               {/* Unread dot */}
               {!item.read && (
                 <View style={styles.unreadDot}>
-                  <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+                  <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
                 </View>
               )}
             </TouchableOpacity>
@@ -115,8 +122,8 @@ export default function NotificationsScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+const makeStyles = (colors, shadows) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -129,14 +136,14 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  headerTitle: { flex: 1, fontSize: 26, fontWeight: '800', color: Colors.textPrimary, letterSpacing: -0.5 },
-  markAllText: { fontSize: 13, color: Colors.teal, fontWeight: '600' },
+  headerTitle: { flex: 1, fontSize: 26, fontWeight: '800', color: colors.textPrimary, letterSpacing: -0.5 },
+  markAllText: { fontSize: 13, color: colors.teal, fontWeight: '600' },
 
   unreadBanner: {
     flexDirection: 'row',
@@ -148,10 +155,10 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: BorderRadius.lg,
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
     overflow: 'hidden',
   },
-  unreadBannerText: { fontSize: 13, color: Colors.teal, fontWeight: '600' },
+  unreadBannerText: { fontSize: 13, color: colors.teal, fontWeight: '600' },
 
   notifItem: {
     flexDirection: 'row',
@@ -174,9 +181,9 @@ const styles = StyleSheet.create({
   },
 
   notifContent: { flex: 1 },
-  notifTitle: { fontSize: 14, fontWeight: '700', color: Colors.textPrimary, marginBottom: 3, lineHeight: 20 },
-  notifBody: { fontSize: 13, color: Colors.textSecondary, lineHeight: 18, marginBottom: 5 },
-  notifTime: { fontSize: 11, color: Colors.textMuted, fontWeight: '500' },
+  notifTitle: { fontSize: 14, fontWeight: '700', color: colors.textPrimary, marginBottom: 3, lineHeight: 20 },
+  notifBody: { fontSize: 13, color: colors.textSecondary, lineHeight: 18, marginBottom: 5 },
+  notifTime: { fontSize: 11, color: colors.textMuted, fontWeight: '500' },
 
   unreadDot: {
     width: 10,
@@ -187,10 +194,10 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
 
-  separator: { height: 1, backgroundColor: Colors.glassBorder, marginLeft: Spacing.xl + 46 + 14 },
+  separator: { height: 1, backgroundColor: colors.glassBorder, marginLeft: Spacing.xl + 46 + 14 },
 
   empty: { alignItems: 'center', paddingTop: 80 },
   emptyIcon: { fontSize: 48, marginBottom: 16 },
-  emptyTitle: { fontSize: 18, fontWeight: '700', color: Colors.textPrimary, marginBottom: 6 },
-  emptySubtitle: { fontSize: 14, color: Colors.textMuted },
+  emptyTitle: { fontSize: 18, fontWeight: '700', color: colors.textPrimary, marginBottom: 6 },
+  emptySubtitle: { fontSize: 14, color: colors.textMuted },
 });

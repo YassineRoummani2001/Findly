@@ -8,6 +8,8 @@ import {
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Colors, BorderRadius, Typography, Spacing } from '../theme';
+import { useTheme } from '../theme/ThemeContext';
+import { makeShadows } from '../theme/colors';
 
 export const GradientButton = ({
   title,
@@ -21,6 +23,9 @@ export const GradientButton = ({
   textStyle,
   fullWidth = true,
 }) => {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   const sizeStyles = {
     sm: { paddingVertical: 10, paddingHorizontal: 16, borderRadius: BorderRadius.md },
     md: { paddingVertical: 14, paddingHorizontal: 24, borderRadius: BorderRadius.lg },
@@ -48,7 +53,7 @@ export const GradientButton = ({
         activeOpacity={0.75}
       >
         {loading ? (
-          <ActivityIndicator color={Colors.teal} size="small" />
+          <ActivityIndicator color={colors.teal} size="small" />
         ) : (
           <View style={styles.btnContent}>
             {icon && <View style={styles.iconWrap}>{icon}</View>}
@@ -76,7 +81,7 @@ export const GradientButton = ({
         activeOpacity={0.7}
       >
         {loading ? (
-          <ActivityIndicator color={Colors.teal} size="small" />
+          <ActivityIndicator color={colors.teal} size="small" />
         ) : (
           <View style={styles.btnContent}>
             {icon && <View style={styles.iconWrap}>{icon}</View>}
@@ -104,7 +109,7 @@ export const GradientButton = ({
         activeOpacity={0.75}
       >
         {loading ? (
-          <ActivityIndicator color={Colors.textPrimary} size="small" />
+          <ActivityIndicator color={colors.textPrimary} size="small" />
         ) : (
           <View style={styles.btnContent}>
             {icon && <View style={styles.iconWrap}>{icon}</View>}
@@ -125,7 +130,7 @@ export const GradientButton = ({
       activeOpacity={0.85}
     >
       <LinearGradient
-        colors={Colors.gradientPrimary}
+        colors={colors.gradientPrimary}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}
         style={[styles.gradientBtn, sizeStyles[size]]}
@@ -145,7 +150,7 @@ export const GradientButton = ({
   );
 };
 
-const styles = StyleSheet.create({
+const makeStyles = (colors, shadows) => StyleSheet.create({
   fullWidth: { width: '100%' },
   disabled: { opacity: 0.5 },
 
@@ -161,13 +166,13 @@ const styles = StyleSheet.create({
 
   outlineBtn: {
     borderWidth: 1.5,
-    borderColor: Colors.teal,
+    borderColor: colors.teal,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: Colors.tealSoft,
+    backgroundColor: colors.tealSoft,
   },
   outlineText: {
-    color: Colors.teal,
+    color: colors.teal,
     fontWeight: Typography.fontWeight.semiBold,
   },
 
@@ -177,16 +182,16 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   ghostText: {
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     fontWeight: Typography.fontWeight.medium,
   },
 
   secondaryBtn: {
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
   },
 
   btnContent: {
@@ -198,7 +203,7 @@ const styles = StyleSheet.create({
   iconWrap: { marginRight: 4 },
 
   primaryText: {
-    color: Colors.textPrimary,
+    color: colors.textPrimary,
     fontWeight: Typography.fontWeight.semiBold,
   },
 });

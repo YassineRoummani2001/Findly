@@ -40,7 +40,9 @@ exports.getMessages = async (req, res, next) => {
 
     // Mark all messages as read
     conversation.messages.forEach((msg) => {
-      if (msg.sender.toString() !== req.user._id.toString() && !msg.read) {
+      // msg.sender is populated, so it is an object
+      const senderId = msg.sender._id ? msg.sender._id.toString() : msg.sender.toString();
+      if (senderId !== req.user._id.toString() && !msg.read) {
         msg.read = true;
         msg.readAt = new Date();
       }
@@ -99,10 +101,22 @@ exports.startConversation = async (req, res, next) => {
       data: { conversationId: conversation._id },
     });
 
+    // Prepare message for client with sender details
+    const populatedMessage = {
+      ...message,
+      _id: conversation.messages[conversation.messages.length - 1]._id,
+      createdAt: conversation.messages[conversation.messages.length - 1].createdAt,
+      sender: {
+        _id: req.user._id,
+        name: req.user.name,
+        avatar: req.user.avatar,
+      }
+    };
+
     // Emit via socket.io (handled in server.js)
     req.app.get('io')?.to(recipientId.toString()).emit('new_message', {
       conversationId: conversation._id,
-      message,
+      message: populatedMessage,
     });
 
     res.status(200).json({ success: true, conversation });
@@ -141,13 +155,25 @@ exports.sendMessage = async (req, res, next) => {
 
     await conversation.save();
 
+    // Prepare message for client with sender details populated
+    const populatedMessage = {
+      ...message,
+      _id: conversation.messages[conversation.messages.length - 1]._id,
+      createdAt: conversation.messages[conversation.messages.length - 1].createdAt,
+      sender: {
+        _id: req.user._id,
+        name: req.user.name,
+        avatar: req.user.avatar,
+      }
+    };
+
     // Real-time emit
     req.app.get('io')?.to(recipientId).emit('new_message', {
       conversationId: conversation._id,
-      message,
+      message: populatedMessage,
     });
 
-    res.status(200).json({ success: true, message });
+    res.status(200).json({ success: true, message: populatedMessage });
   } catch (error) {
     next(error);
   }

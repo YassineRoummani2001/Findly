@@ -1,63 +1,85 @@
-export const Colors = {
-  // Primary palette
+export const darkColors = {
   background: '#080C14',
   surface: '#0E1520',
   surfaceElevated: '#141C2E',
   card: '#101826',
   cardBorder: 'rgba(0,229,204,0.12)',
-
-  // Teal/neon accents
   teal: '#00E5CC',
   tealDim: '#00B5A0',
   tealGlow: 'rgba(0,229,204,0.25)',
   tealSoft: 'rgba(0,229,204,0.08)',
-
-  // Blue accents
   blue: '#3B82F6',
   blueDim: '#2563EB',
   blueGlow: 'rgba(59,130,246,0.25)',
   indigo: '#6366F1',
-
-  // Status
   success: '#10B981',
   warning: '#F59E0B',
   danger: '#EF4444',
   dangerSoft: 'rgba(239,68,68,0.15)',
-
-  // Text
   textPrimary: '#F0F6FF',
   textSecondary: '#8BA4C2',
   textMuted: '#445A75',
   textPlaceholder: '#3A506B',
-
-  // Gradients (arrays for LinearGradient)
   gradientPrimary: ['#00E5CC', '#3B82F6'],
   gradientCard: ['#0E1520', '#101826'],
   gradientBackground: ['#080C14', '#0B1220', '#0E1628'],
   gradientGlow: ['rgba(0,229,204,0.18)', 'rgba(59,130,246,0.08)', 'transparent'],
   gradientTeal: ['rgba(0,229,204,0.9)', 'rgba(0,181,160,0.9)'],
   gradientBlue: ['rgba(59,130,246,0.9)', 'rgba(99,102,241,0.9)'],
-
-  // Glass
   glassBg: 'rgba(14,21,32,0.75)',
   glassBorder: 'rgba(255,255,255,0.07)',
   glassOverlay: 'rgba(0,229,204,0.04)',
-
-  // Overlay
   overlay: 'rgba(8,12,20,0.85)',
   overlayLight: 'rgba(8,12,20,0.5)',
 };
 
-export const Shadows = {
+export const lightColors = {
+  background: '#F8FAFC',
+  surface: '#FFFFFF',
+  surfaceElevated: '#F1F5F9',
+  card: '#FFFFFF',
+  cardBorder: 'rgba(0,0,0,0.05)',
+  teal: '#00B5A0',
+  tealDim: '#008F7E',
+  tealGlow: 'rgba(0,181,160,0.15)',
+  tealSoft: 'rgba(0,181,160,0.08)',
+  blue: '#2563EB',
+  blueDim: '#1D4ED8',
+  blueGlow: 'rgba(37,99,235,0.15)',
+  indigo: '#4F46E5',
+  success: '#059669',
+  warning: '#D97706',
+  danger: '#DC2626',
+  dangerSoft: 'rgba(220,38,38,0.1)',
+  textPrimary: '#0F172A',
+  textSecondary: '#475569',
+  textMuted: '#94A3B8',
+  textPlaceholder: '#CBD5E1',
+  gradientPrimary: ['#00B5A0', '#2563EB'],
+  gradientCard: ['#FFFFFF', '#F8FAFC'],
+  gradientBackground: ['#F8FAFC', '#F1F5F9', '#E2E8F0'],
+  gradientGlow: ['rgba(0,181,160,0.08)', 'rgba(37,99,235,0.04)', 'transparent'],
+  gradientTeal: ['rgba(0,181,160,0.9)', 'rgba(0,143,126,0.9)'],
+  gradientBlue: ['rgba(37,99,235,0.9)', 'rgba(29,78,216,0.9)'],
+  glassBg: 'rgba(255,255,255,0.85)',
+  glassBorder: 'rgba(0,0,0,0.05)',
+  glassOverlay: 'rgba(0,0,0,0.02)',
+  overlay: 'rgba(15,23,42,0.6)',
+  overlayLight: 'rgba(15,23,42,0.3)',
+};
+
+export const Colors = darkColors; // Fallback for files not yet refactored
+
+export const makeShadows = (colors) => ({
   teal: {
-    shadowColor: '#00E5CC',
+    shadowColor: colors.teal,
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 0.35,
     shadowRadius: 16,
     elevation: 12,
   },
   blue: {
-    shadowColor: '#3B82F6',
+    shadowColor: colors.blue,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 12,
@@ -66,15 +88,16 @@ export const Shadows = {
   card: {
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4,
+    shadowOpacity: 0.15,
     shadowRadius: 12,
     elevation: 8,
   },
   soft: {
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
+    shadowOpacity: 0.1,
     shadowRadius: 6,
     elevation: 4,
   },
-};
+});
+

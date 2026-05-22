@@ -10,35 +10,42 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, BorderRadius } from '../../theme';
+import { useTheme } from '../../theme/ThemeContext';
+import { makeShadows } from '../../theme/colors';
 
-const SETTINGS_SECTIONS = [
-  {
-    title: 'Preferences',
-    items: [
-      { id: 'notifications', icon: 'notifications', label: 'Push Notifications', type: 'toggle', color: Colors.teal },
-      { id: 'emailAlerts', icon: 'mail', label: 'Email Alerts', type: 'toggle', color: Colors.blue },
-      { id: 'smsAlerts', icon: 'chatbubble', label: 'SMS Alerts', type: 'toggle', color: Colors.indigo },
-    ],
-  },
-  {
-    title: 'Privacy & Security',
-    items: [
-      { id: 'locationSharing', icon: 'location', label: 'Location Sharing', type: 'toggle', color: Colors.success },
-      { id: 'profileVisible', icon: 'eye', label: 'Profile Visible', type: 'toggle', color: Colors.warning },
-      { id: 'twoFactor', icon: 'shield-checkmark', label: 'Two-Factor Auth', type: 'toggle', color: Colors.danger },
-    ],
-  },
-  {
-    title: 'General',
-    items: [
-      { id: 'language', icon: 'language', label: 'Language', type: 'nav', value: 'English', color: Colors.textSecondary },
-      { id: 'region', icon: 'globe', label: 'Region', type: 'nav', value: 'United States', color: Colors.textSecondary },
-      { id: 'deleteAccount', icon: 'trash', label: 'Delete Account', type: 'danger', color: Colors.danger },
-    ],
-  },
-];
 
 export default function SettingsScreen({ navigation }) {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
+
+  const SETTINGS_SECTIONS = [
+    {
+      title: 'Preferences',
+      items: [
+        { id: 'notifications', icon: 'notifications', label: 'Push Notifications', type: 'toggle', color: colors.teal },
+        { id: 'emailAlerts', icon: 'mail', label: 'Email Alerts', type: 'toggle', color: colors.blue },
+        { id: 'smsAlerts', icon: 'chatbubble', label: 'SMS Alerts', type: 'toggle', color: colors.indigo },
+      ],
+    },
+    {
+      title: 'Privacy & Security',
+      items: [
+        { id: 'locationSharing', icon: 'location', label: 'Location Sharing', type: 'toggle', color: colors.success },
+        { id: 'profileVisible', icon: 'eye', label: 'Profile Visible', type: 'toggle', color: colors.warning },
+        { id: 'twoFactor', icon: 'shield-checkmark', label: 'Two-Factor Auth', type: 'toggle', color: colors.danger },
+      ],
+    },
+    {
+      title: 'General',
+      items: [
+        { id: 'language', icon: 'language', label: 'Language', type: 'nav', value: 'English', color: colors.textSecondary },
+        { id: 'region', icon: 'globe', label: 'Region', type: 'nav', value: 'United States', color: colors.textSecondary },
+        { id: 'deleteAccount', icon: 'trash', label: 'Delete Account', type: 'danger', color: colors.danger },
+      ],
+    },
+  ];
+
   const [toggles, setToggles] = useState({
     notifications: true,
     emailAlerts: false,
@@ -52,13 +59,13 @@ export default function SettingsScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <LinearGradient colors={Colors.gradientBackground} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={colors.gradientBackground} style={StyleSheet.absoluteFill} />
 
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
           <View style={styles.backBtnInner}>
-            <Ionicons name="arrow-back" size={20} color={Colors.textSecondary} />
+            <Ionicons name="arrow-back" size={20} color={colors.textSecondary} />
           </View>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Settings</Text>
@@ -72,7 +79,7 @@ export default function SettingsScreen({ navigation }) {
             style={StyleSheet.absoluteFill}
           />
           <View style={styles.miniAvatar}>
-            <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+            <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
             <Text style={styles.miniAvatarText}>O</Text>
           </View>
           <View style={{ flex: 1 }}>
@@ -104,26 +111,26 @@ export default function SettingsScreen({ navigation }) {
                       <Switch
                         value={toggles[item.id]}
                         onValueChange={() => toggle(item.id)}
-                        trackColor={{ false: Colors.surfaceElevated, true: Colors.teal }}
+                        trackColor={{ false: colors.surfaceElevated, true: colors.teal }}
                         thumbColor="#fff"
                       />
                     </View>
                   ) : item.type === 'nav' ? (
                     <TouchableOpacity style={styles.settingItem}>
-                      <View style={[styles.iconWrap, { backgroundColor: `${item.color}15`, borderColor: Colors.glassBorder }]}>
+                      <View style={[styles.iconWrap, { backgroundColor: `${item.color}15`, borderColor: colors.glassBorder }]}>
                         <Ionicons name={item.icon} size={18} color={item.color} />
                       </View>
                       <Text style={styles.settingLabel}>{item.label}</Text>
                       <Text style={styles.settingValue}>{item.value}</Text>
-                      <Ionicons name="chevron-forward" size={16} color={Colors.textMuted} />
+                      <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
                     </TouchableOpacity>
                   ) : (
                     <TouchableOpacity style={styles.settingItem}>
                       <View style={[styles.iconWrap, { backgroundColor: 'rgba(239,68,68,0.1)', borderColor: 'rgba(239,68,68,0.25)' }]}>
-                        <Ionicons name={item.icon} size={18} color={Colors.danger} />
+                        <Ionicons name={item.icon} size={18} color={colors.danger} />
                       </View>
-                      <Text style={[styles.settingLabel, { color: Colors.danger }]}>{item.label}</Text>
-                      <Ionicons name="chevron-forward" size={16} color={Colors.danger} />
+                      <Text style={[styles.settingLabel, { color: colors.danger }]}>{item.label}</Text>
+                      <Ionicons name="chevron-forward" size={16} color={colors.danger} />
                     </TouchableOpacity>
                   )}
                   {i < section.items.length - 1 && (
@@ -142,7 +149,7 @@ export default function SettingsScreen({ navigation }) {
             style={StyleSheet.absoluteFill}
           />
           <View style={styles.appInfoLogoWrap}>
-            <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+            <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
             <Ionicons name="location" size={20} color="#040810" />
           </View>
           <View>
@@ -157,7 +164,7 @@ export default function SettingsScreen({ navigation }) {
             colors={['rgba(239,68,68,0.1)', 'rgba(239,68,68,0.04)']}
             style={StyleSheet.absoluteFill}
           />
-          <Ionicons name="log-out-outline" size={20} color={Colors.danger} />
+          <Ionicons name="log-out-outline" size={20} color={colors.danger} />
           <Text style={styles.logoutText}>Log Out</Text>
         </TouchableOpacity>
 
@@ -167,8 +174,8 @@ export default function SettingsScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+const makeStyles = (colors, shadows) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -182,13 +189,13 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  headerTitle: { fontSize: 26, fontWeight: '800', color: Colors.textPrimary, letterSpacing: -0.5 },
+  headerTitle: { fontSize: 26, fontWeight: '800', color: colors.textPrimary, letterSpacing: -0.5 },
 
   content: { paddingHorizontal: Spacing.xl },
 
@@ -199,7 +206,7 @@ const styles = StyleSheet.create({
     padding: Spacing.base,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     overflow: 'hidden',
     marginBottom: Spacing.lg,
   },
@@ -212,23 +219,23 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   miniAvatarText: { fontSize: 20, fontWeight: '700', color: '#040810' },
-  miniName: { fontSize: 15, fontWeight: '700', color: Colors.textPrimary, marginBottom: 2 },
-  miniEmail: { fontSize: 13, color: Colors.textMuted },
+  miniName: { fontSize: 15, fontWeight: '700', color: colors.textPrimary, marginBottom: 2 },
+  miniEmail: { fontSize: 13, color: colors.textMuted },
   editBtn: {
     paddingHorizontal: 14,
     paddingVertical: 7,
-    backgroundColor: Colors.tealSoft,
+    backgroundColor: colors.tealSoft,
     borderRadius: BorderRadius.full,
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
   },
-  editBtnText: { fontSize: 13, color: Colors.teal, fontWeight: '600' },
+  editBtnText: { fontSize: 13, color: colors.teal, fontWeight: '600' },
 
   section: { marginBottom: Spacing.md },
   sectionTitle: {
     fontSize: 12,
     fontWeight: '700',
-    color: Colors.textMuted,
+    color: colors.textMuted,
     letterSpacing: 1,
     textTransform: 'uppercase',
     marginBottom: 8,
@@ -237,7 +244,7 @@ const styles = StyleSheet.create({
   sectionCard: {
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     overflow: 'hidden',
   },
   settingItem: {
@@ -255,9 +262,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 1,
   },
-  settingLabel: { flex: 1, fontSize: 15, color: Colors.textPrimary, fontWeight: '500' },
-  settingValue: { fontSize: 13, color: Colors.textMuted, marginRight: 4 },
-  separator: { height: 1, backgroundColor: Colors.glassBorder, marginLeft: Spacing.base + 38 + 12 },
+  settingLabel: { flex: 1, fontSize: 15, color: colors.textPrimary, fontWeight: '500' },
+  settingValue: { fontSize: 13, color: colors.textMuted, marginRight: 4 },
+  separator: { height: 1, backgroundColor: colors.glassBorder, marginLeft: Spacing.base + 38 + 12 },
 
   appInfo: {
     flexDirection: 'row',
@@ -266,7 +273,7 @@ const styles = StyleSheet.create({
     padding: Spacing.base,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     overflow: 'hidden',
     marginBottom: Spacing.md,
   },
@@ -278,8 +285,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  appInfoName: { fontSize: 16, fontWeight: '800', color: Colors.textPrimary },
-  appInfoVersion: { fontSize: 12, color: Colors.textMuted },
+  appInfoName: { fontSize: 16, fontWeight: '800', color: colors.textPrimary },
+  appInfoVersion: { fontSize: 12, color: colors.textMuted },
 
   logoutBtn: {
     flexDirection: 'row',
@@ -293,5 +300,5 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     marginBottom: Spacing.md,
   },
-  logoutText: { fontSize: 16, color: Colors.danger, fontWeight: '700' },
+  logoutText: { fontSize: 16, color: colors.danger, fontWeight: '700' },
 });

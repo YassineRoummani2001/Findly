@@ -10,18 +10,22 @@ import RegisterScreen from './src/screens/auth/RegisterScreen';
 import ForgotPasswordScreen from './src/screens/auth/ForgotPasswordScreen';
 import AppNavigator from './src/navigation/AppNavigator';
 
+import { ThemeProvider, useTheme } from './src/theme/ThemeContext';
+
 const Stack = createNativeStackNavigator();
 
-export default function App() {
+function AppContent() {
+  const { isDark, colors } = useTheme();
+  
   return (
     <NavigationContainer>
-      <StatusBar style="light" />
+      <StatusBar style={isDark ? "light" : "dark"} />
       <Stack.Navigator
         initialRouteName="Splash"
         screenOptions={{
           headerShown: false,
           animation: 'fade',
-          contentStyle: { backgroundColor: '#080C14' },
+          contentStyle: { backgroundColor: colors.background },
         }}
       >
         <Stack.Screen name="Splash" component={SplashScreen} />
@@ -32,5 +36,13 @@ export default function App() {
         <Stack.Screen name="MainTabs" component={AppNavigator} />
       </Stack.Navigator>
     </NavigationContainer>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 }

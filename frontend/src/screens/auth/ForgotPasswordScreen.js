@@ -11,10 +11,15 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, BorderRadius, Shadows } from '../../theme';
+import { useTheme } from '../../theme/ThemeContext';
+import { makeShadows } from '../../theme/colors';
 import { GradientButton } from '../../components/GradientButton';
 import { GlassInput } from '../../components/GlassInput';
 
 export default function ForgotPasswordScreen({ navigation }) {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -29,13 +34,13 @@ export default function ForgotPasswordScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <LinearGradient colors={Colors.gradientBackground} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={colors.gradientBackground} style={StyleSheet.absoluteFill} />
 
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
             <View style={styles.backBtnInner}>
-              <Ionicons name="arrow-back" size={20} color={Colors.textSecondary} />
+              <Ionicons name="arrow-back" size={20} color={colors.textSecondary} />
             </View>
           </TouchableOpacity>
 
@@ -67,7 +72,7 @@ export default function ForgotPasswordScreen({ navigation }) {
                     value={email}
                     onChangeText={setEmail}
                     keyboardType="email-address"
-                    icon={<Ionicons name="mail-outline" size={18} color={Colors.textMuted} />}
+                    icon={<Ionicons name="mail-outline" size={18} color={colors.textMuted} />}
                   />
                   <GradientButton
                     title="Send Reset Link"
@@ -82,7 +87,7 @@ export default function ForgotPasswordScreen({ navigation }) {
           ) : (
             <View style={styles.successState}>
               <View style={styles.successIcon}>
-                <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+                <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
                 <Text style={{ fontSize: 36 }}>✉️</Text>
               </View>
               <Text style={styles.successTitle}>Check your inbox!</Text>
@@ -100,7 +105,7 @@ export default function ForgotPasswordScreen({ navigation }) {
           )}
 
           <TouchableOpacity style={styles.backToLogin} onPress={() => navigation.navigate('Login')}>
-            <Ionicons name="arrow-back" size={14} color={Colors.teal} />
+            <Ionicons name="arrow-back" size={14} color={colors.teal} />
             <Text style={styles.backToLoginText}>Back to Sign In</Text>
           </TouchableOpacity>
         </ScrollView>
@@ -109,17 +114,17 @@ export default function ForgotPasswordScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+const makeStyles = (colors, shadows) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
   content: { paddingTop: 60, paddingHorizontal: Spacing.xl, paddingBottom: 40 },
   backBtn: { marginBottom: Spacing.xl },
   backBtnInner: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -136,14 +141,14 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.base,
   },
   headerEmoji: { fontSize: 36 },
-  heading: { fontSize: 30, fontWeight: '800', color: Colors.textPrimary, letterSpacing: -0.5, marginBottom: 8, textAlign: 'center' },
-  subheading: { fontSize: 15, color: Colors.textSecondary, textAlign: 'center', lineHeight: 22 },
+  heading: { fontSize: 30, fontWeight: '800', color: colors.textPrimary, letterSpacing: -0.5, marginBottom: 8, textAlign: 'center' },
+  subheading: { fontSize: 15, color: colors.textSecondary, textAlign: 'center', lineHeight: 22 },
   card: {
     borderRadius: BorderRadius['2xl'],
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     overflow: 'hidden',
-    ...Shadows.card,
+    ...shadows.card,
     marginBottom: Spacing.xl,
   },
   cardInner: { padding: Spacing.xl },
@@ -156,11 +161,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     overflow: 'hidden',
     marginBottom: Spacing.xl,
-    ...Shadows.teal,
+    ...shadows.teal,
   },
-  successTitle: { fontSize: 28, fontWeight: '800', color: Colors.textPrimary, marginBottom: 12 },
-  successDesc: { fontSize: 15, color: Colors.textSecondary, textAlign: 'center', lineHeight: 24 },
-  successEmail: { color: Colors.teal, fontWeight: '600' },
+  successTitle: { fontSize: 28, fontWeight: '800', color: colors.textPrimary, marginBottom: 12 },
+  successDesc: { fontSize: 15, color: colors.textSecondary, textAlign: 'center', lineHeight: 24 },
+  successEmail: { color: colors.teal, fontWeight: '600' },
   backToLogin: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -168,5 +173,5 @@ const styles = StyleSheet.create({
     gap: 6,
     marginTop: Spacing.base,
   },
-  backToLoginText: { color: Colors.teal, fontSize: 14, fontWeight: '600' },
+  backToLoginText: { color: colors.teal, fontSize: 14, fontWeight: '600' },
 });

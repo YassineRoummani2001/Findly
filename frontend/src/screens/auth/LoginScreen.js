@@ -12,12 +12,17 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, BorderRadius, Shadows } from '../../theme';
+import { useTheme } from '../../theme/ThemeContext';
+import { makeShadows } from '../../theme/colors';
 import { GradientButton } from '../../components/GradientButton';
 import { GlassInput } from '../../components/GlassInput';
 
 const { width, height } = Dimensions.get('window');
 
 export default function LoginScreen({ navigation }) {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -33,7 +38,7 @@ export default function LoginScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <LinearGradient colors={Colors.gradientBackground} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={colors.gradientBackground} style={StyleSheet.absoluteFill} />
 
       {/* Top glow */}
       <View style={styles.topGlow} />
@@ -46,7 +51,7 @@ export default function LoginScreen({ navigation }) {
           {/* Back */}
           <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
             <View style={styles.backBtnInner}>
-              <Ionicons name="arrow-back" size={20} color={Colors.textSecondary} />
+              <Ionicons name="arrow-back" size={20} color={colors.textSecondary} />
             </View>
           </TouchableOpacity>
 
@@ -54,7 +59,7 @@ export default function LoginScreen({ navigation }) {
           <View style={styles.header}>
             {/* Logo icon */}
             <View style={styles.logoIcon}>
-              <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+              <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
               <Ionicons name="location" size={28} color="#040810" />
             </View>
             <Text style={styles.heading}>Welcome back!</Text>
@@ -75,7 +80,7 @@ export default function LoginScreen({ navigation }) {
                 value={email}
                 onChangeText={setEmail}
                 keyboardType="email-address"
-                icon={<Ionicons name="mail-outline" size={18} color={Colors.textMuted} />}
+                icon={<Ionicons name="mail-outline" size={18} color={colors.textMuted} />}
               />
 
               {/* Password */}
@@ -85,12 +90,12 @@ export default function LoginScreen({ navigation }) {
                 value={password}
                 onChangeText={setPassword}
                 secureTextEntry={!showPassword}
-                icon={<Ionicons name="lock-closed-outline" size={18} color={Colors.textMuted} />}
+                icon={<Ionicons name="lock-closed-outline" size={18} color={colors.textMuted} />}
                 rightIcon={
                   <Ionicons
                     name={showPassword ? 'eye-off-outline' : 'eye-outline'}
                     size={18}
-                    color={Colors.textMuted}
+                    color={colors.textMuted}
                   />
                 }
                 onRightIconPress={() => setShowPassword(!showPassword)}
@@ -142,20 +147,23 @@ export default function LoginScreen({ navigation }) {
 }
 
 function SocialButton({ icon, label }) {
+  const { colors } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   return (
     <TouchableOpacity style={styles.socialBtn} activeOpacity={0.8}>
       <LinearGradient
         colors={['rgba(255,255,255,0.05)', 'rgba(255,255,255,0.02)']}
         style={StyleSheet.absoluteFill}
       />
-      <Ionicons name={icon} size={22} color={Colors.textPrimary} />
+      <Ionicons name={icon} size={22} color={colors.textPrimary} />
       <Text style={styles.socialBtnText}>{label}</Text>
     </TouchableOpacity>
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+const makeStyles = (colors, shadows) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
   topGlow: {
     position: 'absolute',
     top: -100,
@@ -177,9 +185,9 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -196,26 +204,26 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     overflow: 'hidden',
     marginBottom: Spacing.base,
-    ...Shadows.teal,
+    ...shadows.teal,
   },
   heading: {
     fontSize: 32,
     fontWeight: Typography.fontWeight.bold,
-    color: Colors.textPrimary,
+    color: colors.textPrimary,
     letterSpacing: -0.5,
     marginBottom: 6,
   },
   subheading: {
     fontSize: 15,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
 
   card: {
     borderRadius: BorderRadius['2xl'],
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     overflow: 'hidden',
-    ...Shadows.card,
+    ...shadows.card,
     marginBottom: Spacing.xl,
   },
   cardInner: {
@@ -229,7 +237,7 @@ const styles = StyleSheet.create({
   },
   forgotText: {
     fontSize: Typography.fontSize.sm,
-    color: Colors.teal,
+    color: colors.teal,
     fontWeight: Typography.fontWeight.medium,
   },
 
@@ -242,11 +250,11 @@ const styles = StyleSheet.create({
   dividerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: Colors.glassBorder,
+    backgroundColor: colors.glassBorder,
   },
   dividerText: {
     fontSize: 12,
-    color: Colors.textMuted,
+    color: colors.textMuted,
     fontWeight: '500',
   },
 
@@ -263,12 +271,12 @@ const styles = StyleSheet.create({
     paddingVertical: 13,
     borderRadius: BorderRadius.lg,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     overflow: 'hidden',
   },
   socialBtnText: {
     fontSize: 14,
-    color: Colors.textPrimary,
+    color: colors.textPrimary,
     fontWeight: '500',
   },
 
@@ -277,6 +285,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  registerPrompt: { color: Colors.textMuted, fontSize: 14 },
-  registerLink: { color: Colors.teal, fontSize: 14, fontWeight: '600' },
+  registerPrompt: { color: colors.textMuted, fontSize: 14 },
+  registerLink: { color: colors.teal, fontSize: 14, fontWeight: '600' },
 });

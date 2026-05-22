@@ -3,6 +3,8 @@ import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, BorderRadius, Typography, Spacing, Shadows } from '../theme';
+import { useTheme } from '../theme/ThemeContext';
+import { makeShadows } from '../theme/colors';
 
 export const ItemCard = ({
   item,
@@ -10,6 +12,9 @@ export const ItemCard = ({
   style,
   compact = false,
 }) => {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   const isLost = item?.type === 'lost';
 
   return (
@@ -44,7 +49,7 @@ export const ItemCard = ({
         {item?.aiScore && (
           <View style={styles.aiScoreBadge}>
             <LinearGradient
-              colors={Colors.gradientPrimary}
+              colors={colors.gradientPrimary}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 0 }}
               style={styles.aiScoreGradient}
@@ -63,14 +68,14 @@ export const ItemCard = ({
         </Text>
 
         <View style={styles.metaRow}>
-          <Ionicons name="location-outline" size={12} color={Colors.textMuted} />
+          <Ionicons name="location-outline" size={12} color={colors.textMuted} />
           <Text style={styles.metaText} numberOfLines={1}>
             {item?.location || 'Location unknown'}
           </Text>
         </View>
 
         <View style={styles.metaRow}>
-          <Ionicons name="time-outline" size={12} color={Colors.textMuted} />
+          <Ionicons name="time-outline" size={12} color={colors.textMuted} />
           <Text style={styles.metaText}>{item?.time || 'Recently'}</Text>
         </View>
 
@@ -80,7 +85,7 @@ export const ItemCard = ({
               <Text style={styles.categoryText}>{item?.category || 'Other'}</Text>
             </View>
             <TouchableOpacity style={styles.heartBtn}>
-              <Ionicons name="heart-outline" size={16} color={Colors.textMuted} />
+              <Ionicons name="heart-outline" size={16} color={colors.textMuted} />
             </TouchableOpacity>
           </View>
         )}
@@ -89,14 +94,14 @@ export const ItemCard = ({
   );
 };
 
-const styles = StyleSheet.create({
+const makeStyles = (colors, shadows) => StyleSheet.create({
   card: {
-    backgroundColor: Colors.card,
+    backgroundColor: colors.card,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
     overflow: 'hidden',
-    ...Shadows.card,
+    ...shadows.card,
     width: 175,
     marginRight: Spacing.md,
   },
@@ -109,7 +114,7 @@ const styles = StyleSheet.create({
 
   imageContainer: {
     height: 130,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     overflow: 'hidden',
   },
   imageCompact: {
@@ -178,7 +183,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: Typography.fontSize.base,
     fontWeight: Typography.fontWeight.semiBold,
-    color: Colors.textPrimary,
+    color: colors.textPrimary,
     marginBottom: 5,
   },
   titleCompact: {
@@ -194,7 +199,7 @@ const styles = StyleSheet.create({
   },
   metaText: {
     fontSize: Typography.fontSize.xs,
-    color: Colors.textMuted,
+    color: colors.textMuted,
     flex: 1,
   },
 
@@ -205,14 +210,14 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   categoryChip: {
-    backgroundColor: Colors.tealSoft,
+    backgroundColor: colors.tealSoft,
     borderRadius: BorderRadius.full,
     paddingHorizontal: 8,
     paddingVertical: 2,
   },
   categoryText: {
     fontSize: 10,
-    color: Colors.teal,
+    color: colors.teal,
     fontWeight: Typography.fontWeight.medium,
   },
   heartBtn: {

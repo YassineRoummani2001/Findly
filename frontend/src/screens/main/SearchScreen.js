@@ -12,6 +12,8 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, BorderRadius } from '../../theme';
+import { useTheme } from '../../theme/ThemeContext';
+import { makeShadows } from '../../theme/colors';
 import { ItemCard } from '../../components/ItemCard';
 import { MOCK_ITEMS, CATEGORIES } from '../../data/mockData';
 
@@ -21,6 +23,9 @@ const DATE_FILTERS = ['Today', 'This week', 'This month'];
 const TYPE_FILTERS = ['Lost', 'Found'];
 
 export default function SearchScreen({ navigation }) {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState(null);
   const [activeDate, setActiveDate] = useState(null);
@@ -39,12 +44,12 @@ export default function SearchScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <LinearGradient colors={Colors.gradientBackground} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={colors.gradientBackground} style={StyleSheet.absoluteFill} />
 
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
-          <Ionicons name="arrow-back" size={20} color={Colors.textPrimary} />
+          <Ionicons name="arrow-back" size={20} color={colors.textPrimary} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Search</Text>
         <TouchableOpacity
@@ -54,7 +59,7 @@ export default function SearchScreen({ navigation }) {
           <Ionicons
             name={showMap ? 'list' : 'map-outline'}
             size={18}
-            color={showMap ? '#040810' : Colors.teal}
+            color={showMap ? '#040810' : colors.teal}
           />
         </TouchableOpacity>
       </View>
@@ -62,18 +67,18 @@ export default function SearchScreen({ navigation }) {
       <ScrollView showsVerticalScrollIndicator={false} style={styles.content}>
         {/* Search bar */}
         <View style={styles.searchBar}>
-          <Ionicons name="search" size={18} color={Colors.textMuted} />
+          <Ionicons name="search" size={18} color={colors.textMuted} />
           <TextInput
             style={styles.searchInput}
             placeholder="Search items..."
-            placeholderTextColor={Colors.textPlaceholder}
+            placeholderTextColor={colors.textPlaceholder}
             value={query}
             onChangeText={setQuery}
             autoFocus
           />
           {query.length > 0 && (
             <TouchableOpacity onPress={() => setQuery('')}>
-              <Ionicons name="close-circle" size={18} color={Colors.textMuted} />
+              <Ionicons name="close-circle" size={18} color={colors.textMuted} />
             </TouchableOpacity>
           )}
         </View>
@@ -112,7 +117,7 @@ export default function SearchScreen({ navigation }) {
                 <Ionicons
                   name="location"
                   size={22}
-                  color={pin.type === 'lost' ? '#FF6B6B' : Colors.teal}
+                  color={pin.type === 'lost' ? '#FF6B6B' : colors.teal}
                 />
               </View>
             ))}
@@ -134,7 +139,7 @@ export default function SearchScreen({ navigation }) {
               >
                 {activeCategory === cat.id && (
                   <LinearGradient
-                    colors={Colors.gradientPrimary}
+                    colors={colors.gradientPrimary}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 0 }}
                     style={StyleSheet.absoluteFill}
@@ -176,15 +181,15 @@ export default function SearchScreen({ navigation }) {
                     activeType === type
                       ? type === 'Lost'
                         ? '#FF6B6B'
-                        : Colors.success
-                      : Colors.textMuted
+                        : colors.success
+                      : colors.textMuted
                   }
                 />
                 <Text
                   style={[
                     styles.typeChipText,
                     activeType === type && {
-                      color: type === 'Lost' ? '#FF6B6B' : Colors.success,
+                      color: type === 'Lost' ? '#FF6B6B' : colors.success,
                       fontWeight: '700',
                     },
                   ]}
@@ -208,7 +213,7 @@ export default function SearchScreen({ navigation }) {
               >
                 {activeDate === d && (
                   <LinearGradient
-                    colors={Colors.gradientPrimary}
+                    colors={colors.gradientPrimary}
                     style={StyleSheet.absoluteFill}
                   />
                 )}
@@ -225,12 +230,12 @@ export default function SearchScreen({ navigation }) {
           <Text style={styles.filterLabel}>Location</Text>
           <View style={styles.locationRow}>
             <TouchableOpacity style={[styles.locationChip, styles.locationChipActive]}>
-              <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+              <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
               <Ionicons name="navigate" size={14} color="#040810" />
               <Text style={styles.locationChipTextActive}>Current location</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.locationChip}>
-              <Ionicons name="map-outline" size={14} color={Colors.textMuted} />
+              <Ionicons name="map-outline" size={14} color={colors.textMuted} />
               <Text style={styles.locationChipText}>Choose on map</Text>
             </TouchableOpacity>
           </View>
@@ -238,7 +243,7 @@ export default function SearchScreen({ navigation }) {
 
         {/* Apply button */}
         <TouchableOpacity style={styles.applyBtn} activeOpacity={0.85}>
-          <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+          <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
           <Ionicons name="checkmark-circle" size={18} color="#040810" />
           <Text style={styles.applyBtnText}>Apply Filters</Text>
         </TouchableOpacity>
@@ -264,8 +269,8 @@ export default function SearchScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+const makeStyles = (colors, shadows) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -278,20 +283,20 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  headerTitle: { flex: 1, fontSize: 20, fontWeight: '800', color: Colors.textPrimary },
+  headerTitle: { flex: 1, fontSize: 20, fontWeight: '800', color: colors.textPrimary },
   mapToggle: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: Colors.tealSoft,
+    backgroundColor: colors.tealSoft,
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
@@ -305,16 +310,16 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
     paddingHorizontal: Spacing.base,
     paddingVertical: 13,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     marginBottom: Spacing.lg,
   },
   searchInput: {
     flex: 1,
     fontSize: 15,
-    color: Colors.textPrimary,
+    color: colors.textPrimary,
   },
 
   // Map preview
@@ -324,7 +329,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     marginBottom: Spacing.lg,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
   },
   mapGrid: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
   mapGridLine: {
@@ -347,16 +352,16 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: BorderRadius.full,
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
   },
-  mapOverlayText: { fontSize: 12, color: Colors.teal, fontWeight: '600' },
+  mapOverlayText: { fontSize: 12, color: colors.teal, fontWeight: '600' },
 
   // Filters
   filterSection: { marginBottom: Spacing.base },
   filterLabel: {
     fontSize: 13,
     fontWeight: '700',
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 8,
     letterSpacing: 0.5,
     textTransform: 'uppercase',
@@ -370,13 +375,13 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: BorderRadius.full,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
-    backgroundColor: Colors.surfaceElevated,
+    borderColor: colors.glassBorder,
+    backgroundColor: colors.surfaceElevated,
     overflow: 'hidden',
   },
   filterChipActive: { borderColor: 'transparent' },
   filterChipIcon: { fontSize: 13 },
-  filterChipText: { fontSize: 12, color: Colors.textSecondary, fontWeight: '500' },
+  filterChipText: { fontSize: 12, color: colors.textSecondary, fontWeight: '500' },
   filterChipTextActive: { color: '#040810', fontWeight: '700' },
 
   typeRow: { flexDirection: 'row', gap: Spacing.sm },
@@ -389,12 +394,12 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: BorderRadius.lg,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
-    backgroundColor: Colors.surfaceElevated,
+    borderColor: colors.glassBorder,
+    backgroundColor: colors.surfaceElevated,
     overflow: 'hidden',
   },
-  typeChipActive: { borderColor: Colors.glassBorder },
-  typeChipText: { fontSize: 14, color: Colors.textMuted, fontWeight: '600' },
+  typeChipActive: { borderColor: colors.glassBorder },
+  typeChipText: { fontSize: 14, color: colors.textMuted, fontWeight: '600' },
 
   dateRow: { flexDirection: 'row', gap: Spacing.sm },
   dateChip: {
@@ -403,12 +408,12 @@ const styles = StyleSheet.create({
     paddingVertical: 9,
     borderRadius: BorderRadius.lg,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
-    backgroundColor: Colors.surfaceElevated,
+    borderColor: colors.glassBorder,
+    backgroundColor: colors.surfaceElevated,
     overflow: 'hidden',
   },
   dateChipActive: { borderColor: 'transparent' },
-  dateChipText: { fontSize: 12, color: Colors.textMuted, fontWeight: '600' },
+  dateChipText: { fontSize: 12, color: colors.textMuted, fontWeight: '600' },
   dateChipTextActive: { color: '#040810', fontWeight: '700' },
 
   locationRow: { flexDirection: 'row', gap: Spacing.sm },
@@ -421,12 +426,12 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: BorderRadius.lg,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
-    backgroundColor: Colors.surfaceElevated,
+    borderColor: colors.glassBorder,
+    backgroundColor: colors.surfaceElevated,
     overflow: 'hidden',
   },
   locationChipActive: { borderColor: 'transparent' },
-  locationChipText: { fontSize: 12, color: Colors.textMuted, fontWeight: '600' },
+  locationChipText: { fontSize: 12, color: colors.textMuted, fontWeight: '600' },
   locationChipTextActive: { fontSize: 12, color: '#040810', fontWeight: '700' },
 
   applyBtn: {
@@ -446,7 +451,7 @@ const styles = StyleSheet.create({
   resultsHeader: {
     fontSize: 14,
     fontWeight: '600',
-    color: Colors.textMuted,
+    color: colors.textMuted,
     marginBottom: Spacing.md,
   },
 });

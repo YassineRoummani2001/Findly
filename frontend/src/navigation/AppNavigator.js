@@ -7,6 +7,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 
 import { Colors, Spacing, BorderRadius } from '../theme';
+import { useTheme } from '../theme/ThemeContext';
+import { makeShadows } from '../theme/colors';
 
 // Screens
 import HomeScreen from '../screens/main/HomeScreen';
@@ -27,6 +29,10 @@ const Stack = createNativeStackNavigator();
 const { width } = Dimensions.get('window');
 
 function CustomTabBar({ state, descriptors, navigation }) {
+  const { colors } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
+
   const tabs = [
     { name: 'Home', icon: 'home', iconActive: 'home' },
     { name: 'Search', icon: 'search-outline', iconActive: 'search' },
@@ -38,7 +44,7 @@ function CustomTabBar({ state, descriptors, navigation }) {
     <View style={styles.tabBarContainer}>
       <View style={styles.tabBar}>
         <LinearGradient
-          colors={['rgba(14,21,32,0.98)', 'rgba(8,12,20,0.99)']}
+          colors={[colors.background, colors.surfaceElevated]}
           style={StyleSheet.absoluteFill}
         />
         <View style={styles.tabBarBorder} />
@@ -50,51 +56,51 @@ function CustomTabBar({ state, descriptors, navigation }) {
           if (!tab) return null;
 
           return (
-            <TouchableOpacity
-              key={route.key}
-              onPress={() => navigation.navigate(route.name)}
-              style={styles.tabItem}
-              activeOpacity={0.7}
-            >
-              {isFocused && (
-                <View style={styles.tabActiveIndicator}>
-                  <LinearGradient
-                    colors={Colors.gradientPrimary}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 0 }}
-                    style={StyleSheet.absoluteFill}
-                  />
-                </View>
-              )}
-              <View style={[styles.tabIconWrap, isFocused && styles.tabIconWrapActive]}>
+            <React.Fragment key={route.key}>
+              {/* Insert center FAB gap between 2nd and 3rd tab */}
+              {index === 2 && <View style={styles.fabPlaceholder} />}
+              <TouchableOpacity
+                onPress={() => navigation.navigate(route.name)}
+                style={styles.tabItem}
+                activeOpacity={0.7}
+              >
                 {isFocused && (
-                  <LinearGradient
-                    colors={['rgba(0,229,204,0.15)', 'rgba(59,130,246,0.08)']}
-                    style={StyleSheet.absoluteFill}
-                  />
-                )}
-                <Ionicons
-                  name={isFocused ? tab.iconActive : tab.icon}
-                  size={22}
-                  color={isFocused ? Colors.teal : Colors.textMuted}
-                />
-                {/* Unread badge for messages */}
-                {route.name === 'Messages' && (
-                  <View style={styles.msgBadge}>
-                    <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
-                    <Text style={styles.msgBadgeText}>2</Text>
+                  <View style={styles.tabActiveIndicator}>
+                    <LinearGradient
+                      colors={colors.gradientPrimary}
+                      start={{ x: 0, y: 0 }}
+                      end={{ x: 1, y: 0 }}
+                      style={StyleSheet.absoluteFill}
+                    />
                   </View>
                 )}
-              </View>
-              <Text style={[styles.tabLabel, isFocused && styles.tabLabelActive]}>
-                {tab.name}
-              </Text>
-            </TouchableOpacity>
+                <View style={[styles.tabIconWrap, isFocused && styles.tabIconWrapActive]}>
+                  {isFocused && (
+                    <LinearGradient
+                      colors={colors.gradientGlow}
+                      style={StyleSheet.absoluteFill}
+                    />
+                  )}
+                  <Ionicons
+                    name={isFocused ? tab.iconActive : tab.icon}
+                    size={22}
+                    color={isFocused ? colors.teal : colors.textMuted}
+                  />
+                  {/* Unread badge for messages */}
+                  {route.name === 'Messages' && (
+                    <View style={styles.msgBadge}>
+                      <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+                      <Text style={styles.msgBadgeText}>2</Text>
+                    </View>
+                  )}
+                </View>
+                <Text style={[styles.tabLabel, isFocused && styles.tabLabelActive]}>
+                  {tab.name}
+                </Text>
+              </TouchableOpacity>
+            </React.Fragment>
           );
         })}
-
-        {/* Center FAB placeholder (visual gap) */}
-        <View style={styles.fabPlaceholder} />
       </View>
 
       {/* Floating center button */}
@@ -104,7 +110,7 @@ function CustomTabBar({ state, descriptors, navigation }) {
         activeOpacity={0.85}
       >
         <LinearGradient
-          colors={Colors.gradientPrimary}
+          colors={colors.gradientPrimary}
           style={styles.centerFabGradient}
         >
           <Ionicons name="add" size={28} color="#040810" />
@@ -129,6 +135,10 @@ function MainTabs() {
 }
 
 export default function AppNavigator() {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
+
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="MainTabs" component={MainTabs} />
@@ -147,7 +157,7 @@ export default function AppNavigator() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors, shadows) => StyleSheet.create({
   tabBarContainer: {
     position: 'relative',
     alignItems: 'center',
@@ -158,7 +168,7 @@ const styles = StyleSheet.create({
     paddingTop: 10,
     paddingHorizontal: Spacing.xl,
     borderTopWidth: 1,
-    borderTopColor: Colors.glassBorder,
+    borderTopColor: colors.glassBorder,
     overflow: 'hidden',
     position: 'relative',
   },
@@ -195,15 +205,15 @@ const styles = StyleSheet.create({
   },
   tabIconWrapActive: {
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
   },
   tabLabel: {
     fontSize: 10,
-    color: Colors.textMuted,
+    color: colors.textMuted,
     fontWeight: '600',
   },
   tabLabelActive: {
-    color: Colors.teal,
+    color: colors.teal,
     fontWeight: '700',
   },
   msgBadge: {
@@ -217,7 +227,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1.5,
-    borderColor: Colors.background,
+    borderColor: colors.background,
   },
   msgBadgeText: { fontSize: 9, fontWeight: '900', color: '#040810' },
 
@@ -228,7 +238,7 @@ const styles = StyleSheet.create({
     top: -24,
     borderRadius: 30,
     overflow: 'hidden',
-    shadowColor: Colors.teal,
+    shadowColor: colors.teal,
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 0.5,
     shadowRadius: 16,

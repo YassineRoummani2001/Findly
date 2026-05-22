@@ -11,53 +11,60 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, BorderRadius } from '../theme';
+import { useTheme } from '../theme/ThemeContext';
+import { makeShadows } from '../theme/colors';
 import { GradientButton } from '../components/GradientButton';
 
 const { width, height } = Dimensions.get('window');
 
-const SLIDES = [
-  {
-    id: 1,
-    emoji: '🔍',
-    emojiGradient: ['rgba(0,229,204,0.15)', 'rgba(0,229,204,0.03)'],
-    accentColor: Colors.teal,
-    title: 'Find Lost Items',
-    subtitle: 'Quickly',
-    description:
-      'Report lost items in seconds and let our AI-powered network help you find them nearby. Real-time alerts, zero hassle.',
-    highlights: ['Instant reporting', 'Real-time alerts', 'Nearby search'],
-    illustration: '🔍',
-    bgGlow: 'rgba(0,229,204,0.12)',
-  },
-  {
-    id: 2,
-    emoji: '🤖',
-    emojiGradient: ['rgba(59,130,246,0.15)', 'rgba(59,130,246,0.03)'],
-    accentColor: Colors.blue,
-    title: 'AI Smart',
-    subtitle: 'Matching',
-    description:
-      'Our advanced AI analyzes images, descriptions, and locations to automatically connect lost items with found reports.',
-    highlights: ['Image recognition', 'Smart matching', '95% accuracy'],
-    illustration: '🤖',
-    bgGlow: 'rgba(59,130,246,0.12)',
-  },
-  {
-    id: 3,
-    emoji: '🛡️',
-    emojiGradient: ['rgba(99,102,241,0.15)', 'rgba(99,102,241,0.03)'],
-    accentColor: Colors.indigo,
-    title: 'Secure Community',
-    subtitle: 'Network',
-    description:
-      'Chat safely, verify identities, and connect with your trusted local community. Your privacy is always protected.',
-    highlights: ['End-to-end encrypted', 'Identity verified', 'Community trusted'],
-    illustration: '🛡️',
-    bgGlow: 'rgba(99,102,241,0.12)',
-  },
-];
 
 export default function OnboardingScreen({ navigation }) {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
+
+  const SLIDES = [
+    {
+      id: 1,
+      emoji: '🔍',
+      emojiGradient: ['rgba(0,229,204,0.15)', 'rgba(0,229,204,0.03)'],
+      accentColor: colors.teal,
+      title: 'Find Lost Items',
+      subtitle: 'Quickly',
+      description:
+        'Report lost items in seconds and let our AI-powered network help you find them nearby. Real-time alerts, zero hassle.',
+      highlights: ['Instant reporting', 'Real-time alerts', 'Nearby search'],
+      illustration: '🔍',
+      bgGlow: 'rgba(0,229,204,0.12)',
+    },
+    {
+      id: 2,
+      emoji: '🤖',
+      emojiGradient: ['rgba(59,130,246,0.15)', 'rgba(59,130,246,0.03)'],
+      accentColor: colors.blue,
+      title: 'AI Smart',
+      subtitle: 'Matching',
+      description:
+        'Our advanced AI analyzes images, descriptions, and locations to automatically connect lost items with found reports.',
+      highlights: ['Image recognition', 'Smart matching', '95% accuracy'],
+      illustration: '🤖',
+      bgGlow: 'rgba(59,130,246,0.12)',
+    },
+    {
+      id: 3,
+      emoji: '🛡️',
+      emojiGradient: ['rgba(99,102,241,0.15)', 'rgba(99,102,241,0.03)'],
+      accentColor: colors.indigo,
+      title: 'Secure Community',
+      subtitle: 'Network',
+      description:
+        'Chat safely, verify identities, and connect with your trusted local community. Your privacy is always protected.',
+      highlights: ['End-to-end encrypted', 'Identity verified', 'Community trusted'],
+      illustration: '🛡️',
+      bgGlow: 'rgba(99,102,241,0.12)',
+    },
+  ];
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const scrollRef = useRef(null);
   const progressAnims = SLIDES.map(() => useRef(new Animated.Value(0)).current);
@@ -81,7 +88,7 @@ export default function OnboardingScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <LinearGradient colors={Colors.gradientBackground} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={colors.gradientBackground} style={StyleSheet.absoluteFill} />
 
       {/* Background glow */}
       <View style={[styles.bgGlow, { backgroundColor: slide.bgGlow }]} />
@@ -195,10 +202,10 @@ export default function OnboardingScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors, shadows) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: colors.background,
   },
   bgGlow: {
     position: 'absolute',
@@ -216,12 +223,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 7,
     borderRadius: BorderRadius.full,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
   },
   skipText: {
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     fontSize: 13,
     fontWeight: '500',
   },
@@ -279,7 +286,7 @@ const styles = StyleSheet.create({
   slideTitle: {
     fontSize: 36,
     fontWeight: '800',
-    color: Colors.textPrimary,
+    color: colors.textPrimary,
     textAlign: 'center',
     lineHeight: 44,
     letterSpacing: -0.5,
@@ -290,7 +297,7 @@ const styles = StyleSheet.create({
   },
   slideDesc: {
     fontSize: 15,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     lineHeight: 24,
     paddingHorizontal: Spacing.sm,
@@ -304,12 +311,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     paddingHorizontal: Spacing.base,
     paddingVertical: 10,
     borderRadius: BorderRadius.md,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
   },
   highlightDot: {
     width: 8,
@@ -318,7 +325,7 @@ const styles = StyleSheet.create({
   },
   highlightText: {
     fontSize: 14,
-    color: Colors.textPrimary,
+    color: colors.textPrimary,
     fontWeight: '500',
   },
 
@@ -337,7 +344,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: Colors.textMuted,
+    backgroundColor: colors.textMuted,
   },
   dotActive: {
     width: 24,
@@ -349,11 +356,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   loginPrompt: {
-    color: Colors.textMuted,
+    color: colors.textMuted,
     fontSize: 14,
   },
   loginLink: {
-    color: Colors.teal,
+    color: colors.teal,
     fontSize: 14,
     fontWeight: '600',
   },

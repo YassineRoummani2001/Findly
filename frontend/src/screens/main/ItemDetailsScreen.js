@@ -11,12 +11,17 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, BorderRadius, Shadows } from '../../theme';
+import { useTheme } from '../../theme/ThemeContext';
+import { makeShadows } from '../../theme/colors';
 import { AIBadge, GlassCard } from '../../components/SharedComponents';
 import { GradientButton } from '../../components/GradientButton';
 
 const { width, height } = Dimensions.get('window');
 
 export default function ItemDetailsScreen({ navigation, route }) {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   const item = route?.params?.item || {
     type: 'found',
     title: 'Black Wallet',
@@ -35,7 +40,7 @@ export default function ItemDetailsScreen({ navigation, route }) {
 
   return (
     <View style={styles.container}>
-      <LinearGradient colors={Colors.gradientBackground} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={colors.gradientBackground} style={StyleSheet.absoluteFill} />
 
       {/* Image hero */}
       <View style={styles.heroContainer}>
@@ -61,14 +66,14 @@ export default function ItemDetailsScreen({ navigation, route }) {
 
         {/* Overlay gradient */}
         <LinearGradient
-          colors={['transparent', Colors.background]}
+          colors={['transparent', colors.background]}
           style={styles.heroOverlay}
         />
 
         {/* Back button */}
         <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
           <View style={styles.backBtnInner}>
-            <Ionicons name="arrow-back" size={20} color={Colors.textPrimary} />
+            <Ionicons name="arrow-back" size={20} color={colors.textPrimary} />
           </View>
         </TouchableOpacity>
 
@@ -78,15 +83,15 @@ export default function ItemDetailsScreen({ navigation, route }) {
             <Ionicons
               name={saved ? 'heart' : 'heart-outline'}
               size={20}
-              color={saved ? Colors.danger : Colors.textPrimary}
+              color={saved ? colors.danger : colors.textPrimary}
             />
           </View>
         </TouchableOpacity>
 
         {/* Type badge */}
         <View style={[styles.typeBadge, isLost ? styles.lostBadge : styles.foundBadge]}>
-          <View style={[styles.typeDot, { backgroundColor: isLost ? '#FF6B6B' : Colors.success }]} />
-          <Text style={[styles.typeBadgeText, { color: isLost ? '#FF6B6B' : Colors.success }]}>
+          <View style={[styles.typeDot, { backgroundColor: isLost ? '#FF6B6B' : colors.success }]} />
+          <Text style={[styles.typeBadgeText, { color: isLost ? '#FF6B6B' : colors.success }]}>
             {isLost ? 'LOST' : 'FOUND'}
           </Text>
         </View>
@@ -107,13 +112,13 @@ export default function ItemDetailsScreen({ navigation, route }) {
         <View style={styles.metaGrid}>
           <View style={styles.metaCard}>
             <LinearGradient colors={['rgba(0,229,204,0.08)', 'transparent']} style={StyleSheet.absoluteFill} />
-            <Ionicons name="location" size={18} color={Colors.teal} />
+            <Ionicons name="location" size={18} color={colors.teal} />
             <Text style={styles.metaCardLabel}>Location</Text>
             <Text style={styles.metaCardValue}>{item.location}</Text>
           </View>
           <View style={styles.metaCard}>
             <LinearGradient colors={['rgba(59,130,246,0.08)', 'transparent']} style={StyleSheet.absoluteFill} />
-            <Ionicons name="calendar" size={18} color={Colors.blue} />
+            <Ionicons name="calendar" size={18} color={colors.blue} />
             <Text style={styles.metaCardLabel}>Date & Time</Text>
             <Text style={styles.metaCardValue}>{item.date || item.time}</Text>
           </View>
@@ -131,15 +136,15 @@ export default function ItemDetailsScreen({ navigation, route }) {
             <View style={styles.mockMapLine} />
             <View style={[styles.mockMapLine, { top: '40%', transform: [{ rotate: '30deg' }] }]} />
             <View style={styles.mapPinCenter}>
-              <LinearGradient colors={Colors.gradientPrimary} style={styles.mapPinGrad} />
+              <LinearGradient colors={colors.gradientPrimary} style={styles.mapPinGrad} />
               <Ionicons name="location" size={28} color="#040810" />
             </View>
             <View style={styles.mapPinGlowRing} />
           </View>
           <View style={styles.mapCardOverlay}>
-            <Ionicons name="map" size={14} color={Colors.teal} />
+            <Ionicons name="map" size={14} color={colors.teal} />
             <Text style={styles.mapCardText}>View on Map</Text>
-            <Ionicons name="chevron-forward" size={14} color={Colors.teal} />
+            <Ionicons name="chevron-forward" size={14} color={colors.teal} />
           </View>
         </TouchableOpacity>
 
@@ -167,7 +172,7 @@ export default function ItemDetailsScreen({ navigation, route }) {
           />
           <View style={styles.aiMatchContent}>
             <View style={styles.aiMatchIconWrap}>
-              <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+              <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
               <Ionicons name="sparkles" size={22} color="#040810" />
             </View>
             <View style={{ flex: 1 }}>
@@ -181,7 +186,7 @@ export default function ItemDetailsScreen({ navigation, route }) {
           {/* Progress bar */}
           <View style={styles.aiProgressBar}>
             <LinearGradient
-              colors={Colors.gradientPrimary}
+              colors={colors.gradientPrimary}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 0 }}
               style={[styles.aiProgressFill, { width: `${item.aiScore}%` }]}
@@ -196,7 +201,7 @@ export default function ItemDetailsScreen({ navigation, route }) {
             style={StyleSheet.absoluteFill}
           />
           <View style={styles.reporterAvatar}>
-            <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+            <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
             <Text style={styles.reporterAvatarText}>{item.user?.initials || 'U'}</Text>
           </View>
           <View style={{ flex: 1 }}>
@@ -204,7 +209,7 @@ export default function ItemDetailsScreen({ navigation, route }) {
             <Text style={styles.reporterLabel}>Posted {item.time}</Text>
           </View>
           <View style={styles.reporterBadge}>
-            <Ionicons name="shield-checkmark" size={14} color={Colors.success} />
+            <Ionicons name="shield-checkmark" size={14} color={colors.success} />
             <Text style={styles.reporterBadgeText}>Verified</Text>
           </View>
         </View>
@@ -218,7 +223,7 @@ export default function ItemDetailsScreen({ navigation, route }) {
             icon={<Ionicons name={isLost ? 'checkmark-circle' : 'chatbubble-ellipses'} size={20} color="#040810" />}
           />
           <TouchableOpacity style={styles.reportBtn}>
-            <Ionicons name="flag-outline" size={16} color={Colors.textMuted} />
+            <Ionicons name="flag-outline" size={16} color={colors.textMuted} />
             <Text style={styles.reportBtnText}>Report post</Text>
           </TouchableOpacity>
         </View>
@@ -229,8 +234,8 @@ export default function ItemDetailsScreen({ navigation, route }) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+const makeStyles = (colors, shadows) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
 
   // Hero
   heroContainer: {
@@ -264,7 +269,7 @@ const styles = StyleSheet.create({
     borderRadius: 21,
     backgroundColor: 'rgba(8,12,20,0.7)',
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -305,8 +310,8 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.base,
     paddingTop: Spacing.sm,
   },
-  title: { fontSize: 28, fontWeight: '800', color: Colors.textPrimary, letterSpacing: -0.5, marginBottom: 3 },
-  category: { fontSize: 14, color: Colors.textMuted, fontWeight: '500' },
+  title: { fontSize: 28, fontWeight: '800', color: colors.textPrimary, letterSpacing: -0.5, marginBottom: 3 },
+  category: { fontSize: 14, color: colors.textMuted, fontWeight: '500' },
 
   // Meta grid
   metaGrid: { flexDirection: 'row', gap: Spacing.sm, marginBottom: Spacing.md },
@@ -314,14 +319,14 @@ const styles = StyleSheet.create({
     flex: 1,
     borderRadius: BorderRadius.lg,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     padding: Spacing.md,
     gap: 4,
     overflow: 'hidden',
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
   },
-  metaCardLabel: { fontSize: 11, color: Colors.textMuted, fontWeight: '600', marginTop: 2 },
-  metaCardValue: { fontSize: 13, color: Colors.textPrimary, fontWeight: '600', lineHeight: 18 },
+  metaCardLabel: { fontSize: 11, color: colors.textMuted, fontWeight: '600', marginTop: 2 },
+  metaCardValue: { fontSize: 13, color: colors.textPrimary, fontWeight: '600', lineHeight: 18 },
 
   // Map card
   mapCard: {
@@ -330,7 +335,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     marginBottom: Spacing.md,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -350,7 +355,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    ...Shadows.teal,
+    ...shadows.teal,
   },
   mapPinGrad: { ...StyleSheet.absoluteFillObject },
   mapPinGlowRing: {
@@ -374,27 +379,27 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: BorderRadius.full,
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
   },
-  mapCardText: { fontSize: 12, color: Colors.teal, fontWeight: '600' },
+  mapCardText: { fontSize: 12, color: colors.teal, fontWeight: '600' },
 
   // Description
   descriptionCard: {
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     padding: Spacing.base,
     marginBottom: Spacing.md,
     overflow: 'hidden',
   },
-  descriptionLabel: { fontSize: 12, fontWeight: '700', color: Colors.textMuted, marginBottom: 8, letterSpacing: 0.5, textTransform: 'uppercase' },
-  descriptionText: { fontSize: 15, color: Colors.textSecondary, lineHeight: 24 },
+  descriptionLabel: { fontSize: 12, fontWeight: '700', color: colors.textMuted, marginBottom: 8, letterSpacing: 0.5, textTransform: 'uppercase' },
+  descriptionText: { fontSize: 15, color: colors.textSecondary, lineHeight: 24 },
 
   // AI match
   aiMatchCard: {
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
     padding: Spacing.base,
     marginBottom: Spacing.md,
     overflow: 'hidden',
@@ -407,22 +412,22 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    ...Shadows.teal,
+    ...shadows.teal,
   },
-  aiMatchTitle: { fontSize: 15, fontWeight: '700', color: Colors.textPrimary, marginBottom: 2 },
-  aiMatchSub: { fontSize: 12, color: Colors.teal },
+  aiMatchTitle: { fontSize: 15, fontWeight: '700', color: colors.textPrimary, marginBottom: 2 },
+  aiMatchSub: { fontSize: 12, color: colors.teal },
   aiMatchScore: {
-    backgroundColor: Colors.tealSoft,
+    backgroundColor: colors.tealSoft,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: BorderRadius.lg,
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
   },
-  aiMatchScoreText: { fontSize: 20, fontWeight: '900', color: Colors.teal },
+  aiMatchScoreText: { fontSize: 20, fontWeight: '900', color: colors.teal },
   aiProgressBar: {
     height: 4,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     borderRadius: 2,
     overflow: 'hidden',
   },
@@ -435,7 +440,7 @@ const styles = StyleSheet.create({
     gap: 12,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     padding: Spacing.base,
     marginBottom: Spacing.lg,
     overflow: 'hidden',
@@ -447,11 +452,11 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    ...Shadows.teal,
+    ...shadows.teal,
   },
   reporterAvatarText: { fontSize: 18, fontWeight: '700', color: '#040810' },
-  reporterName: { fontSize: 15, fontWeight: '700', color: Colors.textPrimary, marginBottom: 2 },
-  reporterLabel: { fontSize: 12, color: Colors.textMuted },
+  reporterName: { fontSize: 15, fontWeight: '700', color: colors.textPrimary, marginBottom: 2 },
+  reporterLabel: { fontSize: 12, color: colors.textMuted },
   reporterBadge: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -461,7 +466,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: BorderRadius.full,
   },
-  reporterBadgeText: { fontSize: 11, color: Colors.success, fontWeight: '600' },
+  reporterBadgeText: { fontSize: 11, color: colors.success, fontWeight: '600' },
 
   // CTA
   ctaSection: { gap: 12 },
@@ -472,5 +477,5 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingVertical: 10,
   },
-  reportBtnText: { fontSize: 13, color: Colors.textMuted },
+  reportBtnText: { fontSize: 13, color: colors.textMuted },
 });

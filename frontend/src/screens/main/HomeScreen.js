@@ -14,6 +14,8 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, BorderRadius, Shadows } from '../../theme';
+import { useTheme } from '../../theme/ThemeContext';
+import { makeShadows } from '../../theme/colors';
 import { ItemCard } from '../../components/ItemCard';
 import { CategoryChip, SectionHeader, AIBadge } from '../../components/SharedComponents';
 import { MOCK_ITEMS, CATEGORIES } from '../../data/mockData';
@@ -21,6 +23,9 @@ import { MOCK_ITEMS, CATEGORIES } from '../../data/mockData';
 const { width } = Dimensions.get('window');
 
 export default function HomeScreen({ navigation }) {
+  const { colors, isDark } = useTheme();
+  const shadows = makeShadows(colors);
+  const styles = makeStyles(colors, shadows);
   const [activeCategory, setActiveCategory] = useState('all');
   const [activeTab, setActiveTab] = useState('all');
   const [refreshing, setRefreshing] = useState(false);
@@ -48,7 +53,7 @@ export default function HomeScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <LinearGradient colors={Colors.gradientBackground} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={colors.gradientBackground} style={StyleSheet.absoluteFill} />
 
       {/* Fixed header */}
       <Animated.View style={[styles.header, { opacity: headerOpacity }]}>
@@ -58,23 +63,23 @@ export default function HomeScreen({ navigation }) {
         />
         <View style={styles.headerContent}>
           <View style={styles.locationRow}>
-            <Ionicons name="location" size={16} color={Colors.teal} />
+            <Ionicons name="location" size={16} color={colors.teal} />
             <Text style={styles.locationText}>New York City</Text>
-            <Ionicons name="chevron-down" size={14} color={Colors.textMuted} />
+            <Ionicons name="chevron-down" size={14} color={colors.textMuted} />
           </View>
           <View style={styles.headerActions}>
             <TouchableOpacity
               style={styles.notifBtn}
               onPress={() => navigation.navigate('Notifications')}
             >
-              <Ionicons name="notifications-outline" size={22} color={Colors.textPrimary} />
+              <Ionicons name="notifications-outline" size={22} color={colors.textPrimary} />
               <View style={styles.notifBadge}>
                 <Text style={styles.notifCount}>3</Text>
               </View>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => navigation.navigate('Profile')}>
               <View style={styles.avatar}>
-                <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+                <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
                 <Text style={styles.avatarText}>O</Text>
               </View>
             </TouchableOpacity>
@@ -94,8 +99,8 @@ export default function HomeScreen({ navigation }) {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            tintColor={Colors.teal}
-            colors={[Colors.teal]}
+            tintColor={colors.teal}
+            colors={[colors.teal]}
           />
         }
       >
@@ -122,7 +127,7 @@ export default function HomeScreen({ navigation }) {
           />
           <View style={styles.aiBannerContent}>
             <View style={styles.aiPulse}>
-              <LinearGradient colors={Colors.gradientPrimary} style={StyleSheet.absoluteFill} />
+              <LinearGradient colors={colors.gradientPrimary} style={StyleSheet.absoluteFill} />
               <Ionicons name="sparkles" size={20} color="#040810" />
             </View>
             <View style={styles.aiBannerText}>
@@ -146,10 +151,10 @@ export default function HomeScreen({ navigation }) {
             colors={['rgba(14,21,32,0.9)', 'rgba(10,16,26,0.8)']}
             style={StyleSheet.absoluteFill}
           />
-          <Ionicons name="search" size={18} color={Colors.textMuted} />
+          <Ionicons name="search" size={18} color={colors.textMuted} />
           <Text style={styles.searchPlaceholder}>Search lost or found items...</Text>
           <View style={styles.searchFilter}>
-            <Ionicons name="options-outline" size={16} color={Colors.teal} />
+            <Ionicons name="options-outline" size={16} color={colors.teal} />
           </View>
         </TouchableOpacity>
 
@@ -180,7 +185,7 @@ export default function HomeScreen({ navigation }) {
             >
               {activeTab === tab ? (
                 <LinearGradient
-                  colors={Colors.gradientPrimary}
+                  colors={colors.gradientPrimary}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 0 }}
                   style={StyleSheet.absoluteFill}
@@ -237,22 +242,12 @@ export default function HomeScreen({ navigation }) {
         <View style={{ height: 100 }} />
       </Animated.ScrollView>
 
-      {/* FAB */}
-      <TouchableOpacity
-        style={styles.fab}
-        onPress={() => navigation.navigate('CreatePost')}
-        activeOpacity={0.85}
-      >
-        <LinearGradient colors={Colors.gradientPrimary} style={styles.fabGradient}>
-          <Ionicons name="add" size={28} color="#040810" />
-        </LinearGradient>
-      </TouchableOpacity>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+const makeStyles = (colors, shadows) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
   scrollContent: { paddingHorizontal: Spacing.xl },
 
   // Header
@@ -279,7 +274,7 @@ const styles = StyleSheet.create({
   locationText: {
     fontSize: 14,
     fontWeight: '600',
-    color: Colors.textPrimary,
+    color: colors.textPrimary,
   },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md },
   notifBtn: { position: 'relative' },
@@ -290,7 +285,7 @@ const styles = StyleSheet.create({
     width: 16,
     height: 16,
     borderRadius: 8,
-    backgroundColor: Colors.danger,
+    backgroundColor: colors.danger,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -302,7 +297,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    ...Shadows.teal,
+    ...shadows.teal,
   },
   avatarText: { fontSize: 16, fontWeight: '700', color: '#040810' },
 
@@ -311,12 +306,12 @@ const styles = StyleSheet.create({
   greetingText: {
     fontSize: 26,
     fontWeight: '800',
-    color: Colors.textPrimary,
+    color: colors.textPrimary,
     letterSpacing: -0.5,
   },
   greetingSubtext: {
     fontSize: 15,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: 3,
   },
 
@@ -324,13 +319,13 @@ const styles = StyleSheet.create({
   aiBanner: {
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
-    borderColor: Colors.cardBorder,
+    borderColor: colors.cardBorder,
     overflow: 'hidden',
     padding: Spacing.base,
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: Spacing.base,
-    ...Shadows.card,
+    ...shadows.card,
   },
   aiBannerContent: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
   aiPulse: {
@@ -340,14 +335,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
-    ...Shadows.teal,
+    ...shadows.teal,
   },
   aiBannerText: { flex: 1 },
-  aiBannerTitle: { fontSize: 14, fontWeight: '700', color: Colors.textPrimary, marginBottom: 2 },
-  aiBannerSubtitle: { fontSize: 12, color: Colors.teal },
+  aiBannerTitle: { fontSize: 14, fontWeight: '700', color: colors.textPrimary, marginBottom: 2 },
+  aiBannerSubtitle: { fontSize: 12, color: colors.teal },
   aiBannerScore: { alignItems: 'center' },
-  aiBannerScoreText: { fontSize: 22, fontWeight: '900', color: Colors.teal },
-  aiBannerScoreLabel: { fontSize: 10, color: Colors.textMuted },
+  aiBannerScoreText: { fontSize: 22, fontWeight: '900', color: colors.teal },
+  aiBannerScoreLabel: { fontSize: 10, color: colors.textMuted },
 
   // Search
   searchBar: {
@@ -358,17 +353,17 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
-    borderColor: Colors.glassBorder,
+    borderColor: colors.glassBorder,
     overflow: 'hidden',
     marginBottom: Spacing.base,
-    ...Shadows.soft,
+    ...shadows.soft,
   },
-  searchPlaceholder: { flex: 1, fontSize: 14, color: Colors.textPlaceholder },
+  searchPlaceholder: { flex: 1, fontSize: 14, color: colors.textPlaceholder },
   searchFilter: {
     width: 30,
     height: 30,
     borderRadius: 15,
-    backgroundColor: Colors.tealSoft,
+    backgroundColor: colors.tealSoft,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -391,29 +386,12 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.lg,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: colors.surfaceElevated,
     overflow: 'hidden',
   },
   tabActive: { overflow: 'hidden' },
-  tabText: { fontSize: 13, color: Colors.textMuted, fontWeight: '600' },
+  tabText: { fontSize: 13, color: colors.textMuted, fontWeight: '600' },
   tabTextActive: { color: '#040810', fontWeight: '700' },
 
-  // Sections
   section: { marginBottom: Spacing.xl },
-
-  // FAB
-  fab: {
-    position: 'absolute',
-    bottom: 90,
-    right: 24,
-    borderRadius: 30,
-    overflow: 'hidden',
-    ...Shadows.teal,
-  },
-  fabGradient: {
-    width: 60,
-    height: 60,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
 });
